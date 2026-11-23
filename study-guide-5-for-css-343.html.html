@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CSS 343 Quiz 5 Cram</title>
+<title>CSS 343 | Quiz 5 Study Guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -109,42 +109,63 @@ th { font-family: var(--display); font-weight: 600; color: var(--muted); }
 .cram section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
 .cram ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 0.93rem; }
 .hidden { display: none !important; }
-.button {
-    padding: 12px 24px;
-    background: #6366f1;
-    color: white;
-    border: none;
-    border-radius: 12px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-
-  .button:hover {
-    background: #4f46e5;
-    transform: translateY(-2px);
-  }
-
-  .button:focus-visible {
-    outline: 3px solid #a5b4fc;
-    outline-offset: 3px;
-  }
-@media (max-width: 420px) { .slot, .idx { min-width: 26px; } .slot { font-size: 0.78rem; } .card { padding: 14px; } }
+/* Shared quiz navigation and quality-of-life refinements. */
+.guide-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.guide-link, .guide-disabled {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 8px; min-height: 39px; border: 1px solid var(--line);
+  padding: 8px 12px; font-size: .87rem; font-weight: 600;
+  line-height: 1.25; text-decoration: none; white-space: nowrap;
+}
+.guide-link { background: var(--panel); color: var(--accent); }
+.guide-link:hover { background: var(--accent-soft); border-color: var(--accent); }
+.guide-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.guide-now { color: var(--muted); font: 600 .84rem var(--mono); white-space: nowrap; text-align: center; }
+.guide-disabled { background: transparent; color: var(--muted); cursor: default; opacity: .75; }
+.guide-nav > :first-child { justify-self: start; }
+.guide-nav > :last-child { justify-self: end; }
+.examcard { gap: 10px; }
+.examcard h1 { margin-top: 3px; }
+.topic { width: 100%; border-radius: 8px; }
+.topic:hover { border-color: var(--accent); background: var(--accent-soft); }
+.topic:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.qtext { white-space: pre-line; overflow-wrap: anywhere; }
+.opt { width: 100%; }
+.cram section { min-width: 0; }
+.cram h2 { color: var(--accent); }
+@media (max-width: 420px) {
+  .slot, .idx { min-width: 26px; }
+  .slot { font-size: .78rem; }
+  .card { padding: 14px; }
+  .guide-link, .guide-disabled { padding: 8px 9px; font-size: .78rem; }
+  .guide-now { font-size: .75rem; }
+  .topic { grid-template-columns: 30px minmax(0,1fr) auto; gap: 6px; }
+  .topic .s { font-size: .76rem; }
+}
 @media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+@media print {
+  body { background: white; color: black; }
+  .wrap { max-width: 100%; padding: 0; }
+  .guide-nav, .tabs, .examcard { display: none !important; }
+  .card, .cram section { break-inside: avoid; border: 1px solid #bbb; }
+  .cram { gap: 8px; }
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="examcard">
-    <button class="button" onclick="window.location.href='study-guide-4-for-css-343.html';">previous quiz</button>
-    <button class="button">NEXT QUIZ COMING SOON</button>
-    <h1>Quiz 5 study</h1>
-    <p class="meta">30 minutes, built from the posted topic list. Mon Nov 2, 1:15 to 1:35 PM. 10 questions, four choices, 3.5 points each. Write each letter in the grid at the top.</p>
+    <nav class="guide-nav" aria-label="Navigate between quizzes">
+      <a class="guide-link" href="study-guide-4-for-css-343.html" title="Opens Quiz 4 if you have that file in the same folder">← Quiz 4</a>
+      <span class="guide-now" aria-current="page">QUIZ 5</span>
+      <a class="guide-link" href="study-guide-6-for-css-343.html">Quiz 6 →</a>
+    </nav>
+    <h1>CSS 343 · Quiz 5 Study Guide</h1>
+    <p class="meta">Mon Nov 2, 1:15–1:35 PM · 20 minutes · 10 multiple-choice questions (3.5 points each). Pen and paper; copy your answers into the letter grid.</p>
     <div class="facts">
       <span class="chip">7 topics</span>
-      <span class="chip">36 questions</span>
-      <span class="chip warn">Linear probing, searches, PA1 get the most time</span>
+      <span class="chip">36 practice questions</span>
+      <span class="chip warn">Prioritize linear probing, searches, and PA1</span>
     </div>
   </header>
 
