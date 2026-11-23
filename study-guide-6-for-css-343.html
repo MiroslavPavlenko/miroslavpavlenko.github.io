@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS 343 | Quiz 6 Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a single narrow study column; hash tables drawn as real slot rows, graphs as adjacency lists. */
+:root {
+  --bg: #f3f5f8;
+  --panel: #ffffff;
+  --ink: #18202c;
+  --muted: #5b6676;
+  --line: #d9dfe8;
+  --accent: #2346c8;
+  --accent-soft: #e6ebfb;
+  --probe: #b86a00;
+  --probe-soft: #fbf0de;
+  --good: #1d7a46;
+  --good-soft: #e2f3e8;
+  --bad: #b3261e;
+  --bad-soft: #fbe5e3;
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151c; --panel: #1a2029; --ink: #e6ebf2; --muted: #9aa5b5; --line: #2c3542;
+    --accent: #8aa4ff; --accent-soft: #232d4a; --probe: #f0a845; --probe-soft: #3a2c15;
+    --good: #5fcf8c; --good-soft: #17301f; --bad: #ff8a80; --bad-soft: #3a1c1a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151c; --panel: #1a2029; --ink: #e6ebf2; --muted: #9aa5b5; --line: #2c3542;
+  --accent: #8aa4ff; --accent-soft: #232d4a; --probe: #f0a845; --probe-soft: #3a2c15;
+  --good: #5fcf8c; --good-soft: #17301f; --bad: #ff8a80; --bad-soft: #3a1c1a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); }
+.wrap { max-width: 720px; margin: 0 auto; padding: 18px 16px 64px; display: flex; flex-direction: column; gap: 16px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: 1.65rem; font-weight: 700; }
+h2 { font-size: 1.3rem; font-weight: 600; }
+h3 { font-size: 1.05rem; font-weight: 600; color: var(--accent); margin-top: 6px; }
+p { margin: 0; }
+code, .mono { font-family: var(--mono); font-size: 0.9em; }
+.meta { color: var(--muted); font-size: 0.92rem; }
+.examcard { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: 500 0.78rem/1 var(--body); padding: 5px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.chip.good { background: var(--good-soft); color: var(--good); }
+.chip.warn { background: var(--probe-soft); color: var(--probe); }
+.chip.idle { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+nav.tabs { display: flex; gap: 6px; position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 0; }
+nav.tabs button { flex: 1; }
+button { font: 600 0.95rem var(--body); border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); padding: 10px 14px; cursor: pointer; }
+button:focus-visible, .opt:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+:root[data-theme="dark"] button.primary { color: #0d1220; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) button.primary { color: #0d1220; } }
+button.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.progress { display: flex; flex-direction: column; gap: 6px; }
+.bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--good); width: 0; transition: width .3s; }
+.topics { display: flex; flex-direction: column; gap: 8px; }
+.topic { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; text-align: left; padding: 12px; background: var(--panel); }
+.topic .num { font: 600 0.95rem var(--mono); color: var(--muted); }
+.topic .t { font-weight: 600; }
+.topic .s { font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.lesson ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 5px; }
+.lesson li::marker { color: var(--accent); }
+.note { border-left: 3px solid var(--probe); background: var(--probe-soft); padding: 8px 12px; border-radius: 0 6px 6px 0; font-size: 0.95rem; }
+pre { margin: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font: 0.84rem/1.5 var(--mono); }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { font-family: var(--display); font-weight: 600; color: var(--muted); }
+.slots { display: inline-flex; flex-direction: column; gap: 2px; overflow-x: auto; max-width: 100%; }
+.slotrow { display: flex; gap: 2px; }
+.slot { min-width: 32px; height: 30px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); background: var(--panel); font: 500 0.85rem var(--mono); border-radius: 4px; padding: 0 3px; }
+.slot.full { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.slot.hit { background: var(--probe-soft); border-color: var(--probe); color: var(--probe); }
+.idx { min-width: 32px; text-align: center; font: 0.7rem var(--mono); color: var(--muted); padding: 0 3px; }
+.slotwrap { overflow-x: auto; }
+.qhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.qtext { font-size: 1.05rem; font-weight: 500; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt { text-align: left; font-weight: 500; padding: 12px 14px; display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: start; }
+.opt .k { font: 600 0.85rem var(--mono); color: var(--muted); padding-top: 1px; }
+.opt.right { border-color: var(--good); background: var(--good-soft); color: var(--good); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+.opt[disabled] { cursor: default; }
+.explain { border-radius: 8px; padding: 12px 14px; font-size: 0.95rem; display: flex; flex-direction: column; gap: 6px; }
+.explain.ok { background: var(--good-soft); }
+.explain.no { background: var(--bad-soft); }
+.explain b { font-family: var(--display); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.row > button { flex: 1 1 140px; }
+.cram { display: flex; flex-direction: column; gap: 14px; }
+.cram section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.cram ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 0.93rem; }
+.hidden { display: none !important; }
+/* Shared quiz navigation and quality-of-life refinements. */
+.guide-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.guide-link, .guide-disabled {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 8px; min-height: 39px; border: 1px solid var(--line);
+  padding: 8px 12px; font-size: .87rem; font-weight: 600;
+  line-height: 1.25; text-decoration: none; white-space: nowrap;
+}
+.guide-link { background: var(--panel); color: var(--accent); }
+.guide-link:hover { background: var(--accent-soft); border-color: var(--accent); }
+.guide-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.guide-now { color: var(--muted); font: 600 .84rem var(--mono); white-space: nowrap; text-align: center; }
+.guide-disabled { background: transparent; color: var(--muted); cursor: default; opacity: .75; }
+.guide-nav > :first-child { justify-self: start; }
+.guide-nav > :last-child { justify-self: end; }
+.examcard { gap: 10px; }
+.examcard h1 { margin-top: 3px; }
+.topic { width: 100%; border-radius: 8px; }
+.topic:hover { border-color: var(--accent); background: var(--accent-soft); }
+.topic:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.qtext { white-space: pre-line; overflow-wrap: anywhere; }
+.opt { width: 100%; }
+.cram section { min-width: 0; }
+.cram h2 { color: var(--accent); }
+@media (max-width: 420px) {
+  .slot, .idx { min-width: 26px; }
+  .slot { font-size: .78rem; }
+  .card { padding: 14px; }
+  .guide-link, .guide-disabled { padding: 8px 9px; font-size: .78rem; }
+  .guide-now { font-size: .75rem; }
+  .topic { grid-template-columns: 30px minmax(0,1fr) auto; gap: 6px; }
+  .topic .s { font-size: .76rem; }
+}
+@media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+@media print {
+  body { background: white; color: black; }
+  .wrap { max-width: 100%; padding: 0; }
+  .guide-nav, .tabs, .examcard { display: none !important; }
+  .card, .cram section { break-inside: avoid; border: 1px solid #bbb; }
+  .cram { gap: 8px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="examcard">
+    <nav class="guide-nav" aria-label="Navigate between quizzes">
+      <a class="guide-link" href="study-guide-5-for-css-343.html">← Quiz 5</a>
+      <span class="guide-now" aria-current="page">QUIZ 6</span>
+      <span class="guide-disabled" aria-disabled="true">Quiz 7 soon</span>
+    </nav>
+    <h1>CSS 343 · Quiz 6 Study Guide</h1>
+    <p class="meta">Mon Nov 23 · First 20 minutes of class · 10 multiple-choice questions. Pen and paper, no calculator. Learn each topic, then clear its practice questions.</p>
+    <div class="facts">
+      <span class="chip">9 topics</span>
+      <span class="chip">61 practice questions</span>
+      <span class="chip warn">Lectures 13–14 · HW7 · PA2</span>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Sections">
+    <button id="tab-study" class="on" type="button">Learn + quiz</button>
+    <button id="tab-cram" type="button">Cram sheet</button>
+  </nav>
+
+  <main id="view"></main>
+</div>
+
+<script>
+// ---------- helpers ----------
+function slots(str, opts) {
+  opts = opts || {};
+  const cells = str.trim().split(/\s+/);
+  const hit = opts.hit || [];
+  let a = '<div class="slotwrap"><div class="slots" role="img" aria-label="table ' + str + '"><div class="slotrow">';
+  cells.forEach((c, i) => {
+    const cls = c === '_' ? 'slot' : (hit.includes(i) ? 'slot hit' : 'slot full');
+    a += '<div class="' + cls + '">' + (c === '_' ? '' : c) + '</div>';
+  });
+  a += '</div><div class="slotrow">';
+  cells.forEach((c, i) => { a += '<div class="idx">' + i + '</div>'; });
+  return a + '</div></div></div>';
+}
+function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+// ---------- content ----------
+const G_EDGES = '0–1 (4) · 1–2 (2) · 0–2 (3) · 2–3 (6) · 1–3 (5) · 3–4 (1) · 2–4 (7) · 4–5 (8) · 3–5 (9) · 5–6 (10) · 4–6 (11)';
+const TOPICS = [
+{
+  id: 'uf', title: 'Union-find', sub: 'quick-find, quick-union, weighting, compression, α(n)',
+  lesson: `
+<h3>What it does</h3>
+<ul>
+<li>Keeps a <b>partition</b> of 0..n−1: every element in exactly one set. Start: n singletons. Sets only <b>merge</b>, never split.</li>
+<li><code>find(x)</code> returns x's representative (its tree's <b>root</b>). Same set ⟺ same root. <code>unite(a, b)</code> merges two sets and returns false if they were already one.</li>
+<li>Model for <b>dynamic connectivity</b>: "is connected to" is an equivalence relation, so the groups are a partition.</li>
+</ul>
+<h3>Four versions</h3>
+<div class="tbl"><table>
+<tr><th>Version</th><th>unite</th><th>find</th></tr>
+<tr><td>quick-find (id[] labels; relabel on unite)</td><td>O(n)</td><td>O(1)</td></tr>
+<tr><td>quick-union (parent[], root under root)</td><td>O(n)</td><td>O(n)</td></tr>
+<tr><td>weighting only (smaller under larger)</td><td>O(log n)</td><td>O(log n)</td></tr>
+<tr><td>compression only</td><td>O(log n) amortized</td><td>O(log n) amortized</td></tr>
+<tr><td><b>weighting + compression</b></td><td><b>O(α(n)) amortized</b></td><td><b>O(α(n)) amortized</b></td></tr>
+</table></div>
+<ul>
+<li>Quick-find joining everything: n − 1 unites × n steps ≈ n².</li>
+<li>Plain quick-union: <code>parent[find(p)] = find(q)</code>. unite(0,1), unite(1,2), …, unite(8,9) builds a path of height 9: find is O(n).</li>
+<li>Slides: unite(4,3), (3,8), (6,5), (9,4) → parent = 0 1 2 8 3 5 5 7 8 8. In unite(9,4), 9 goes under 4's ROOT, 8.</li>
+</ul>
+<h3>Weighted quick-union</h3>
+<pre>ra = find(a), rb = find(b); if equal return false;
+if (size[ra] &lt; size[rb]) swap(ra, rb);   // ra = larger
+parent[rb] = ra; size[ra] += size[rb];    // tie: b's root under a's</pre>
+<ul>
+<li><b>Height ≤ log₂ n:</b> x gets deeper only when its tree goes under one at least as big, so its tree's size at least doubles each time. 2^depth ≤ n.</li>
+<li>Slides: unite(4,3) (tie: 3 under 4), unite(3,8), unite(9,4) → 4 is the root of everything, height 1. Plain version: height 2.</li>
+<li>HW7 contract: unite(4,3), unite(2,1), then unite(1,3): roots 2 and 4 tie at size 2, so 4 goes under 2 and size[2] = 4.</li>
+</ul>
+<h3>Path compression</h3>
+<ul>
+<li><b>Full:</b> after finding the root, point every node on the path at the root. Chain 5→4→3→2→1→0, find(5) → everything under 0, height 1.</li>
+<li><b>Halving:</b> point each node at its grandparent while walking up. Same chain, find(5): 5→3, 3→1, 1→0 → height 3.</li>
+<li>Compression never changes which element is the root.</li>
+</ul>
+<h3>α(n) and uses</h3>
+<ul>
+<li>α = inverse Ackermann: ≤ 4 for any n a computer can hold. "Nearly constant," amortized over a sequence.</li>
+<li>Components: unite every edge, count roots. A unite that returns false means that edge closes a <b>cycle</b>: Kruskal skips exactly those.</li>
+<li>Can't split or delete an edge: compression erased the history.</li>
+</ul>`,
+  qs: [
+    { c: 1, q: 'Weighted union-find on 0..7 (smaller root under larger; on a tie, b\'s root goes under a\'s). Run unite(0,1), unite(2,3), unite(3,1). Which element is the root of {0,1,2,3}?',
+      o: ['2', '0', '3', '1'], a: 0, e: 'unite(0,1): tie, 1 under 0. unite(2,3): tie, 3 under 2. unite(3,1): roots 2 and 0, both size 2: a tie, so b\'s root 0 goes under a\'s root 2.' },
+    { c: 1, q: 'Plain quick-union, unite(p, q) sets parent[find(p)] = find(q). Starting from 5 singletons, run unite(0,1), unite(2,3), unite(1,3), unite(4,0). What is parent[] for 0..4?',
+      o: ['1 3 3 3 3', '1 3 3 3 0', '0 0 2 2 0', '3 3 3 3 3'], a: 0,
+      e: '0→1, 2→3, then find(1) = 1 goes under find(3) = 3, then find(4) = 4 goes under find(0) = 3. 4 links to the ROOT of 0, not to 0.' },
+    { c: 1, q: 'parent[] is the chain 5→4→3→2→1→0 (0 is the root). After find(5) with PATH HALVING, what is the tree\'s height?',
+      o: ['3', '1', '5', '2'], a: 0, e: 'Halving points each visited node at its grandparent: 5→3, 3→1, 1→0. Longest path 5→3→1→0 = 3 links. Full compression would give height 1.' },
+    { q: 'Unite(0,1), unite(1,2), …, unite(8,9) on 10 singletons with PLAIN quick-union. Height of the result, and the cost of find in general?',
+      o: ['Height 9; find is O(n)', 'Height 1; find is O(1)', 'Height 3; find is O(log n)', 'Height 9; find is O(log n)'], a: 0,
+      e: 'Each unite puts the old root under the new element, building a path 0→1→…→9. That is why weighting exists.' },
+    { c: 1, q: 'With weighting (union by size) only, what is the maximum height of any tree on n = 1000 elements?',
+      o: ['9', '999', '10', '4'], a: 0, e: 'An element\'s depth grows only when its tree size at least doubles, so 2^depth ≤ n: depth ≤ log₂ 1000 ≈ 9.97, so 9.' },
+    { q: 'Weighting and path compression together give what cost per operation?',
+      o: ['O(α(n)) amortized, α ≤ 4 in practice', 'O(1) worst case', 'O(log n) worst case', 'O(log log n) amortized'], a: 0, e: 'Either fix alone gives log n; both together give inverse Ackermann, amortized over any sequence.' },
+    { q: 'Edges arrive in order 0–1, 2–3, 4–5, 1–2, 6–7, 0–3, 5–8 on vertices 0..9. Which unite returns false, and how many components remain?',
+      o: ['0–3 returns false; 4 components', '5–8 returns false; 3 components', 'None; 3 components', '0–3 returns false; 3 components'], a: 0,
+      e: 'After 0–1, 2–3, 1–2, the set {0,1,2,3} already holds 0 and 3, so 0–3 closes a cycle. Components: {0,1,2,3}, {4,5,8}, {6,7}, {9}.' },
+    { q: 'Why can\'t union-find support splitting a set or deleting an edge?',
+      o: ['It stores sets, not edges, and compression erased which unite put each node where', 'Split would cost O(n²)', 'Roots can\'t change', 'α(n) would grow too quickly'], a: 0, e: 'Connectivity can only grow. That restriction is what buys the α(n) bound.' }
+  ]
+},
+{
+  id: 'mst', title: 'Minimum spanning trees', sub: 'spanning trees, uniqueness, cut and cycle properties',
+  lesson: `
+<h3>Spanning trees</h3>
+<ul>
+<li>A <b>spanning tree</b> of a connected undirected graph: edges that connect all V vertices with no cycle. Exactly <b>V − 1</b> edges, one path between any two vertices.</li>
+<li>Remove a tree edge: disconnected. Add a non-tree edge: exactly one cycle.</li>
+<li><b>MST</b> = spanning tree of least total weight. Uses: network design, clustering (drop the k − 1 heaviest MST edges → k clusters), a lower bound for the traveling-salesman tour.</li>
+<li><b>Distinct weights → exactly one MST.</b> With ties there may be several, all with the same total weight (a 4-cycle of weight-1 edges has 4 MSTs).</li>
+</ul>
+<h3>Cut property (take)</h3>
+<ul>
+<li>A <b>cut</b> splits the vertices into two sides; an edge <b>crosses</b> it if its ends are on different sides.</li>
+<li>The <b>lightest edge crossing any cut</b> is in some MST (in the MST, with distinct weights).</li>
+<li><b>Exchange proof:</b> say MST T skips the lightest crossing edge e. T + e has exactly one cycle; it crosses the cut at e and again at some f with w(f) ≥ w(e). T − f + e is a spanning tree of weight ≤ w(T), so an MST contains e.</li>
+</ul>
+<h3>Cycle property (skip)</h3>
+<ul>
+<li>The <b>heaviest edge on any cycle</b> is in no MST (with distinct weights).</li>
+</ul>
+<h3>Practice graph G (used below)</h3>
+<pre>${G_EDGES}
+V = 7, E = 11, all weights distinct → one MST, weight 29</pre>
+<ul>
+<li>Cut {0, 1, 2} vs the rest: crossing edges 1–3 (5), 2–3 (6), 2–4 (7). Lightest 1–3 is in the MST.</li>
+<li>Cycle 0–1–2: weights 4, 2, 3. Heaviest 0–1 is in no MST.</li>
+</ul>
+<h3>Two algorithms, one theorem</h3>
+<div class="tbl"><table>
+<tr><th></th><th>The cut</th><th>The edge taken</th></tr>
+<tr><td>Kruskal</td><td>a component vs the rest</td><td>lightest edge joining two components</td></tr>
+<tr><td>Prim</td><td>the tree vs the rest</td><td>lightest edge leaving the tree</td></tr>
+</table></div>
+<h3>MST ≠ shortest-path tree</h3>
+<p>Triangle 0–1 (2), 1–2 (2), 0–2 (3): the MST is 0–1, 1–2 (total 4) and its path 0→2 costs 4. The shortest-path tree from 0 uses 0–2 (distance 3, total 5). MST minimizes <b>total</b> weight; the SPT minimizes each <b>distance</b>.</p>`,
+  qs: [
+    { c: 1, q: 'A connected graph has V = 12 vertices. How many edges does every spanning tree have?',
+      o: ['11', '12', '66', 'It depends on the weights'], a: 0, e: 'Any spanning tree has exactly V − 1 edges.' },
+    { c: 1, q: 'In graph G (' + G_EDGES + '), consider the cut {0, 1, 2} vs {3, 4, 5, 6}. Which edge does the cut property guarantee is in the MST?',
+      o: ['1–3 (5)', '2–3 (6)', '3–4 (1)', '1–2 (2)'], a: 0, e: 'Crossing edges: 1–3 (5), 2–3 (6), 2–4 (7). The lightest crossing one is safe. 3–4 and 1–2 don\'t cross this cut.' },
+    { c: 1, q: 'Same graph G. The cycle 0–1–2 has edges 0–1 (4), 1–2 (2), 0–2 (3). What does the cycle property say?',
+      o: ['0–1 is in no MST', '1–2 is in no MST', '0–2 is in every MST, 0–1 in some', 'Nothing: only cuts give guarantees'], a: 0, e: 'With distinct weights, the heaviest edge on any cycle is excluded.' },
+    { q: 'All edge weights of a connected graph are distinct. How many MSTs can it have?',
+      o: ['Exactly one', 'At least two', 'One per vertex', 'Any number, all with equal weight'], a: 0, e: 'Distinct weights force a unique MST. Ties allow several of the same total weight.' },
+    { q: 'In the cut-property exchange proof, MST T skips the lightest crossing edge e. Which step finishes the proof?',
+      o: ['T + e has one cycle crossing the cut again at f with w(f) ≥ w(e); T − f + e is no heavier', 'Remove e and add the heaviest edge', 'Prim would have picked e first', 'e is on every cycle'], a: 0, e: 'Swap f for e: still spanning, V − 1 edges, weight ≤ w(T).' },
+    { q: 'Triangle 0–1 (2), 1–2 (2), 0–2 (3). MST total weight, and the distance from 0 to 2 along the MST?',
+      o: ['MST weight 4; MST path 0→2 costs 4', 'MST weight 5; path costs 3', 'MST weight 4; path costs 3', 'MST weight 7; path costs 3'], a: 0, e: 'MST: 0–1 and 1–2. The shortest path 0→2 is the direct edge (3), which the MST leaves out.' },
+    { q: 'You delete the 2 heaviest edges of an MST on 50 points. How many clusters remain?',
+      o: ['3', '2', '48', '50'], a: 0, e: 'Deleting k − 1 MST edges leaves k components (single-linkage clustering).' }
+  ]
+},
+{
+  id: 'kruskal', title: 'Kruskal\'s algorithm', sub: 'sort edges, union-find cycle test, forest',
+  lesson: `
+<pre>sort edges by weight
+for each edge u–v: if connected(u, v) skip      // would close a cycle
+                   else take it, unite(u, v)
+stop at V − 1 edges</pre>
+<ul>
+<li>"Closes a cycle" ⟺ its ends are already connected ⟺ union-find says same root.</li>
+<li>Input is an <b>edge list</b>; no adjacency lists needed.</li>
+<li>Safe by the cut property: every lighter edge was examined earlier and doesn't cross the cut around u's component, so u–v is the lightest crossing edge.</li>
+</ul>
+<h3>On graph G</h3>
+<pre>${G_EDGES}
+sorted: 3–4 (1) take · 1–2 (2) take · 0–2 (3) take · 0–1 (4) SKIP (0,1 joined via 2)
+        1–3 (5) take · 2–3 (6) SKIP · 2–4 (7) SKIP · 4–5 (8) take
+        3–5 (9) SKIP · 5–6 (10) take → 6 edges = V − 1, stop
+MST weight 1 + 2 + 3 + 5 + 8 + 10 = 29 · 4–6 (11) never examined</pre>
+<h3>Forest</h3>
+<p>A disconnected graph with c components runs out of edges after V − c additions: one MST per component, a <b>minimum spanning forest</b>.</p>
+<h3>Cost</h3>
+<div class="tbl"><table>
+<tr><th>Step</th><th>Cost</th></tr>
+<tr><td>sort E edges</td><td>O(E log E)</td></tr>
+<tr><td>≤ E connected checks, V − 1 unites</td><td>O(E α(V))</td></tr>
+<tr><td><b>total</b></td><td><b>O(E log E) = O(E log V)</b> (E ≤ V², so log E ≤ 2 log V)</td></tr>
+</table></div>
+<p>The sort dominates. In C++: <code>sort(edges.begin(), edges.end(), lighter)</code>, with <code>lighter</code> using strict <code>&lt;</code>; equal weights come out in any order.</p>`,
+  qs: [
+    { c: 1, q: 'Kruskal on graph G (' + G_EDGES + '). Which edges does it SKIP before it finishes?',
+      o: ['0–1, 2–3, 2–4, 3–5', '0–1 and 2–3 only', '2–4, 3–5, 4–6', 'None'], a: 0, e: 'After 3–4, 1–2, 0–2, the ends of 0–1 are joined. After 1–3, the ends of 2–3 and 2–4 are joined. After 4–5, so are the ends of 3–5. Then 5–6 completes the tree.' },
+    { c: 1, q: 'Same run on G. In what order does Kruskal ACCEPT edges, and what is the MST weight?',
+      o: ['3–4, 1–2, 0–2, 1–3, 4–5, 5–6; weight 29', '3–4, 1–2, 0–2, 0–1, 1–3, 4–5; weight 23', '0–2, 1–2, 1–3, 3–4, 4–5, 5–6; weight 29', '3–4, 1–2, 0–2, 1–3, 2–4, 5–6; weight 28'], a: 0, e: 'Cheapest first, skipping cycle-closers: 1 + 2 + 3 + 5 + 8 + 10 = 29. The third option is Prim\'s order from 0.' },
+    { q: 'Same run on G (11 edges). How many edges does Kruskal examine before stopping?',
+      o: ['10', '11', '6', '7'], a: 0, e: 'It stops when 5–6 (the 10th smallest) completes V − 1 = 6 edges. 4–6 (11) is never looked at.' },
+    { c: 1, q: 'What is Kruskal\'s running time, and which step dominates?',
+      o: ['O(E log V); sorting the edges', 'O(V²); the union-find calls', 'O(E α(V)); the cycle checks', 'O(V log V); the unites'], a: 0, e: 'Sorting is O(E log E) = O(E log V). The union-find work is nearly linear.' },
+    { q: 'Kruskal runs on a graph with V = 9 vertices in 3 connected components. How many edges does it return?',
+      o: ['6', '8', '9', '3'], a: 0, e: 'A spanning forest has V − c = 9 − 3 = 6 edges, one MST per component.' },
+    { q: 'How does Kruskal decide an edge u–v would close a cycle?',
+      o: ['find(u) == find(v) in union-find', 'v is already in the tree', 'u–v is the heaviest edge seen so far', 'u and v have the same degree'], a: 0, e: 'Same root means u and v are already connected, so u–v would make a cycle.' }
+  ]
+},
+{
+  id: 'prim', title: 'Prim\'s algorithm', sub: 'grow one tree, lazy min-heap, vs Dijkstra and Kruskal',
+  lesson: `
+<pre>push (0, s)
+while heap not empty: (w, u) = pop lightest
+  if u in tree: skip (stale)
+  add u, total += w
+  for each edge u–v with v outside: push (w(u,v), v)</pre>
+<ul>
+<li>The tree vs the rest is a cut; the lightest edge leaving the tree is safe (cut property).</li>
+<li>Which tree vertex an edge starts from doesn't matter: only its weight.</li>
+<li><b>Lazy deletion:</b> no decrease-key; a vertex can be pushed several times, and later copies are <b>stale</b> pops.</li>
+<li>Each edge is pushed at most twice (once from each end): <b>O(E log V)</b>. Array scan version: <b>O(V²)</b>, better on dense graphs.</li>
+<li>C++ min-heap: <code>priority_queue&lt;pair&lt;long long,int&gt;, vector&lt;…&gt;, greater&lt;…&gt;&gt;</code> (the default is a max-heap).</li>
+</ul>
+<h3>On graph G from 0</h3>
+<pre>${G_EDGES}
+joins: 0 (0) · 2 (3) · 1 (2) · 3 (5) · 4 (1) · 5 (8) · 6 (10)  → total 29
+12 pops in all: 7 joins + 5 stale (e.g. (4,1) after 1 joined via 2)</pre>
+<p>Same edges as Kruskal, different order: Prim's tree stays connected; Kruskal's forest merges.</p>
+<h3>Prim vs Dijkstra (one line differs)</h3>
+<div class="tbl"><table>
+<tr><th></th><th>Prim</th><th>Dijkstra</th></tr>
+<tr><td>key pushed for v</td><td>w(u, v)</td><td>dist[u] + w(u, v)</td></tr>
+<tr><td>builds</td><td>cheapest tree</td><td>cheapest paths from s</td></tr>
+<tr><td>cost</td><td>O(E log V)</td><td>O(E log V)</td></tr>
+</table></div>
+<p>On G from 0, Dijkstra reaches 3 through 2 (distance 3 + 6 = 9), but the MST reaches 3 by 1–3.</p>
+<h3>Prim vs Kruskal</h3>
+<div class="tbl"><table>
+<tr><th></th><th>Kruskal</th><th>Prim</th></tr>
+<tr><td>grows</td><td>forest that merges</td><td>one tree</td></tr>
+<tr><td>needs</td><td>sort + union-find</td><td>min-heap</td></tr>
+<tr><td>input</td><td>edge list</td><td>adjacency lists</td></tr>
+<tr><td>disconnected graph</td><td>spanning forest</td><td>MST of s's component only</td></tr>
+</table></div>`,
+  qs: [
+    { c: 1, q: 'Prim from 0 on graph G (' + G_EDGES + '). In what order do vertices join the tree?',
+      o: ['0, 2, 1, 3, 4, 5, 6', '0, 1, 2, 3, 4, 5, 6', '0, 2, 1, 4, 3, 5, 6', '0, 2, 3, 4, 1, 5, 6'], a: 0,
+      e: 'From {0}: 0–2 (3). From {0,2}: 1–2 (2). From {0,1,2}: 1–3 (5) beats 2–3 (6) and 2–4 (7). Then 3–4 (1), 4–5 (8), 5–6 (10).' },
+    { c: 1, q: 'Prim\'s tree so far is {0, 2}. Edges leaving it: 0–1 (4), 1–2 (2), 2–3 (6), 2–4 (7). Which edge is added next?',
+      o: ['1–2 (2)', '0–1 (4)', '2–3 (6)', '0–2 (3)'], a: 0, e: 'The lightest edge leaving the tree, whichever tree vertex it starts from. 0–2 is already inside.' },
+    { c: 1, q: 'Lazy Prim from 0 on G pops 12 entries in all. How many are stale?',
+      o: ['5', '0', '7', '12'], a: 0, e: '7 vertices join; the other 5 pops are entries for vertices already in the tree, skipped. For example (4, 1) is pushed from 0 but 1 joins via 2.' },
+    { q: 'What is the ONE line that differs between lazy Prim and lazy Dijkstra?',
+      o: ['The key pushed: w(u,v) for Prim, dist[u] + w(u,v) for Dijkstra', 'Prim uses a max-heap', 'Dijkstra skips stale entries, Prim doesn\'t', 'Prim needs union-find'], a: 0, e: 'Same skeleton: min-heap, finished set, lazy deletion.' },
+    { q: 'Prim with an array scan instead of a heap costs O(V²). When is that the better choice?',
+      o: ['Dense graphs, E ≈ V²', 'Sparse graphs, E ≈ V', 'Graphs with negative weights', 'Disconnected graphs'], a: 0, e: 'With E ≈ V², the heap version is O(V² log V); the scan is O(V²).' },
+    { q: 'Run lazy Prim from s on a DISCONNECTED graph. What does it return?',
+      o: ['An MST of s\'s component only', 'A minimum spanning forest', 'An error', 'The same result as Kruskal'], a: 0, e: 'Prim only grows one tree; vertices s can\'t reach are never pushed. Kruskal would give the whole forest.' },
+    { q: 'On G, the shortest path from 0 to 3 goes 0→2→3 (distance 9). Is edge 2–3 in the MST?',
+      o: ['No: the MST connects 3 by 1–3', 'Yes: shortest-path edges are always MST edges', 'Yes: it is the lightest edge into 3', 'Only if Prim starts at 3'], a: 0, e: 'MST minimizes total weight, not each distance. Cut {0,1,2}: 1–3 (5) beats 2–3 (6).' }
+  ]
+},
+{
+  id: 'greedy', title: 'Greedy method, activity selection, rooms', sub: 'exchange argument, earliest finish, depth bound',
+  lesson: `
+<h3>The method</h3>
+<ul>
+<li>Take the locally best choice by a fixed rule, <b>commit</b> (never undo), shrink the problem.</li>
+<li>Correct when the problem has the <b>greedy-choice property</b> (some optimal solution contains the greedy choice) and <b>optimal substructure</b> (what's left is a smaller instance). DP needs only the second.</li>
+<li>Prove it with an <b>exchange argument</b> (swap an element of an optimal solution for the greedy choice; still feasible, no worse) or a <b>matching bound</b>. Break it with a <b>counterexample</b>.</li>
+<li>Coins: largest-first is optimal for {25, 10, 5, 1}, wrong for {1, 3, 4}: 6 = 4 + 1 + 1 vs 3 + 3.</li>
+<li>Greedy so far: Dijkstra (nearest vertex), Prim (lightest leaving edge), Kruskal (cheapest non-cycle edge).</li>
+</ul>
+<h3>Activity selection (one room, max requests)</h3>
+<ul>
+<li>Half-open [s, f): [1,3) and [3,5) do NOT conflict.</li>
+<li><b>Earliest finish first</b>: sort by finish; take a request if start ≥ finish of the last one taken. O(n log n).</li>
+<li>Broken rules: <b>shortest first</b> ([0,5), [4,6), [5,10): takes [4,6), gets 1, best 2), <b>earliest start</b> ([0,10) then three short ones: gets 1, best 3), <b>fewest conflicts</b> (an 11-request counterexample: 3 vs 4).</li>
+<li>Exchange proof: let g finish earliest and o be the first request of an optimal schedule. f(g) ≤ f(o) ≤ start of every later request, so swapping o for g keeps it feasible and the same size.</li>
+</ul>
+<pre>a [0,3) b [1,4) c [3,5) d [4,6) e [5,8) f [6,7) g [7,10) h [8,9) i [9,12)
+by finish: a(3) b(4) c(5) d(6) f(7) e(8) h(9) g(10) i(12)
+take a · skip b · take c (3 ≥ 3) · skip d · take f (6 ≥ 5) · skip e
+take h (8 ≥ 7) · skip g · take i (9 ≥ 9)   → 5 requests: a c f h i</pre>
+<h3>Interval partitioning (host ALL, fewest rooms)</h3>
+<ul>
+<li><b>Depth</b> = most requests live at one instant: a lower bound (they pairwise conflict).</li>
+<li>Greedy: in <b>start</b> order, reuse the room that frees soonest if free (min-heap of finish times), else open a new one. O(n log n).</li>
+<li>Greedy opens room m only when m requests are live → greedy ≤ depth ≤ optimum ≤ greedy: optimal by a <b>matching bound</b>.</li>
+</ul>
+<pre>p [0,4) q [1,3) r [2,6) s [3,5) t [4,7) u [5,9) v [6,8)
+depth 3 (at time 2: p, q, r) → 3 rooms · one room: q, s, v = 3</pre>`,
+  qs: [
+    { c: 1, q: 'Earliest finish first on: a[0,3) b[1,4) c[3,5) d[4,6) e[5,8) f[6,7) g[7,10) h[8,9) i[9,12). Which requests are taken?',
+      o: ['a, c, f, h, i', 'a, c, e, h, i', 'a, d, g, i', 'a, c, f, g'], a: 0, e: 'By finish: a(3), b, c(5), d, f(7), e, h(9), g, i(12). Take a; c starts at 3 ≥ 3; f at 6 ≥ 5; h at 8 ≥ 7; i at 9 ≥ 9.' },
+    { c: 1, q: 'Requests X[0,5), Y[4,6), Z[5,10). What does SHORTEST-FIRST keep, and what is the best possible?',
+      o: ['Shortest-first keeps 1 (Y); best is 2 (X, Z)', 'Both keep 2', 'Shortest-first keeps 2; best is 3', 'Shortest-first keeps 1; best is 1'], a: 0, e: 'Y is shortest but overlaps both X and Z. X and Z fit together ([0,5) and [5,10) don\'t conflict).' },
+    { c: 1, q: 'p[0,4) q[1,3) r[2,6) s[3,5) t[4,7) u[5,9) v[6,8). Minimum rooms to host ALL of them?',
+      o: ['3', '2', '4', '7'], a: 0, e: 'At time 2, p, q, r are all live: depth 3, a lower bound. The start-order greedy opens exactly 3.' },
+    { q: 'Why is the room-scheduling greedy optimal?',
+      o: ['A matching bound: greedy ≤ depth ≤ optimum', 'An exchange argument on the first room', 'It tries every assignment', 'Sorting by finish time'], a: 0, e: 'When greedy opens room m, the other m − 1 are busy, so m requests are live at once: m ≤ depth.' },
+    { q: 'Are [1,3) and [3,5) compatible in one room?',
+      o: ['Yes: half-open intervals, one ends at 3 and the other starts at 3', 'No: both include time 3', 'Only if sorted by start', 'Only in interval partitioning'], a: 0, e: '[1,3) does not include 3.' },
+    { q: 'Which two properties make a greedy algorithm correct?',
+      o: ['Greedy-choice property and optimal substructure', 'Overlapping subproblems and memoization', 'Stability and in-place', 'Monotonicity and convexity'], a: 0, e: 'DP needs only optimal substructure. The greedy-choice property is the rare part that needs proof.' },
+    { q: 'Coins {1, 3, 4}, largest first. Amount 6?',
+      o: ['Greedy 3 coins (4+1+1); best 2 (3+3)', 'Both 2 coins', 'Greedy 2, best 3', 'Both 3 coins'], a: 0, e: 'Every greedy rule owes a proof; this one fails for this coin set.' },
+    { q: 'In the exchange proof for earliest finish, g finishes earliest and o is the first request of an optimal schedule O. Why is O − o + g still feasible?',
+      o: ['f(g) ≤ f(o) ≤ the start of every later request in O', 'g starts before o', 'g is the shortest request', 'O has no other requests'], a: 0, e: 'Everything after o starts at or after f(o) ≥ f(g), so nothing conflicts with g.' }
+  ]
+},
+{
+  id: 'knap', title: 'Where greed fails: knapsack', sub: '0/1 vs fractional, value per kilo',
+  lesson: `
+<ul>
+<li><b>0/1 knapsack:</b> capacity W; item i has value vᵢ and weight wᵢ; pick a subset of total weight ≤ W with the most value. Whole items only; 2ⁿ subsets.</li>
+<li><b>No fixed greedy order works</b>: by ratio, by value, heaviest or lightest first can all be defeated. The greedy-choice property fails; optimal substructure still holds → dynamic programming.</li>
+<li>Warning sign for greedy: an early choice <b>uses up</b> a resource a better combination needed.</li>
+</ul>
+<pre>Slides: W = 50; A (60, 10 kg, ratio 6) · B (100, 20, 5) · C (120, 30, 4)
+by ratio: A + B = 160, C no longer fits · best: B + C = 220
+fractional: A + B + 20/30 of C = 60 + 100 + 80 = 240</pre>
+<pre>Another: W = 10; A (value 9, weight 6) · B (5, 5) · C (5, 5)
+by ratio (A 1.5, B 1, C 1): A, then nothing fits → 9
+best: B + C = 10 · fractional: A + 4/5 of B = 9 + 4 = 13</pre>
+<h3>Fractional knapsack: greedy IS optimal</h3>
+<ul>
+<li>Items may be split. Fill by value/weight ratio; split the last item.</li>
+<li>Exchange: moving ε kilos from a worse-ratio item to a better one changes value by ε(vᵢ/wᵢ − vⱼ/wⱼ) ≥ 0. Whole items have no ε.</li>
+</ul>`,
+  qs: [
+    { c: 1, q: '0/1 knapsack, W = 10: A (value 9, weight 6), B (5, 5), C (5, 5). Greedy by value/weight gets what, and what is optimal?',
+      o: ['Greedy 9; optimal 10 (B + C)', 'Greedy 10; optimal 10', 'Greedy 14; optimal 14', 'Greedy 9; optimal 9'], a: 0, e: 'A has the best ratio (1.5) and takes 6 kg, leaving 4: nothing else fits. B + C fills 10 kg for 10.' },
+    { c: 1, q: 'Same items, FRACTIONAL knapsack (items can be split). Best value?',
+      o: ['13', '10', '9', '14'], a: 0, e: 'By ratio: all of A (9, 6 kg), then 4 of B\'s 5 kg (4/5 × 5 = 4). Greedy by ratio is optimal here.' },
+    { q: 'Why does greedy by value/weight fail for 0/1 knapsack but work for fractional?',
+      o: ['Whole items can\'t be traded a little at a time, so the exchange argument breaks', '0/1 has no optimal substructure', 'Fractional is NP-hard', 'Ratios change during 0/1'], a: 0, e: 'The ε-exchange only works when items can be split.' },
+    { q: 'What technique solves 0/1 knapsack exactly?',
+      o: ['Dynamic programming', 'Greedy by weight', 'Union-find', 'Huffman merging'], a: 0, e: 'It keeps optimal substructure but loses the greedy-choice property, so try every choice and reuse subproblem answers.' }
+  ]
+},
+{
+  id: 'huff', title: 'Prefix codes and Huffman', sub: 'cost = Σ f·depth, merge two lightest, tie rules',
+  lesson: `
+<h3>Codes</h3>
+<ul>
+<li>Fixed-length: ⌈log₂(#symbols)⌉ bits each. 6 symbols → 3 bits.</li>
+<li><b>Prefix-free</b>: no codeword is a prefix of another. Same as a binary tree with symbols at the <b>leaves</b> (left 0, right 1). Decoding stops at the first leaf.</li>
+<li>{0, 01, 11} is NOT prefix-free (0 starts 01). {00, 01, 10} is prefix-free but not full: node 1 has one child, so 10 could be 1. An optimal tree is <b>full</b>.</li>
+<li><b>Cost</b> = Σ f_s · d_s (frequency × depth = codeword length).</li>
+</ul>
+<h3>Huffman's algorithm</h3>
+<pre>put every symbol in a min-heap by frequency
+repeat n − 1 times: pop x, pop y, push a new node (f_x + f_y) with left x, right y</pre>
+<ul>
+<li>n − 1 merges, 2n − 1 nodes, full tree. Build O(n log n), read codes O(n).</li>
+<li><b>HW7 tie rule:</b> heap of (frequency, id); leaves have ids 0..n−1, new nodes n, n+1, …; equal frequencies → smaller id first; first popped = LEFT (0). Slides say the same thing as "older node first".</li>
+</ul>
+<pre>a:2 b:3 c:5 d:6 e:9 f:11  (ids 0..5)
+a+b → 5 (id 6) · c(5, id 2) beats node 5 (id 6): c + node → 10
+d+e → 15 · 10+f → 21 · 15+21 → 36
+codes: d 00 · e 01 · c 100 · a 1010 · b 1011 · f 11
+bits: 6·2 + 9·2 + 11·2 + 5·3 + 2·4 + 3·4 = 87  (fixed 3 bits: 108)</pre>
+<pre>Slides: a5 b9 c12 d13 e16 f45 → f 0 · c 100 · d 101 · e 111 · a 1100 · b 1101 = 224 bits vs 300
+HW7 contract: 1 1 2 2 → 00 01 10 11</pre>
+<ul>
+<li>Ties can change the tree but never the cost.</li>
+<li>Equal frequencies (8, 8, 8, 8): the balanced tree, saving 0 over fixed length. Savings come only from skew.</li>
+</ul>`,
+  qs: [
+    { c: 1, q: 'Huffman with the HW7 rule (min-heap of (freq, id), smaller id first on ties, first pop = left 0). Frequencies a:2 b:3 c:5 d:6 e:9 f:11 (ids 0..5). What is c\'s codeword?',
+      o: ['100', '00', '101', '1010'], a: 0, e: 'a + b → node 5 (id 6). Now c (5, id 2) and the node (5, id 6) tie; c has the smaller id, pops first, goes left. Their parent (10) later sits under 21 on the right path: c = 1·0·0.' },
+    { c: 1, q: 'Same frequencies (a2 b3 c5 d6 e9 f11). Total encoded bits, and bits with a fixed 3-bit code?',
+      o: ['87 and 108', '108 and 87', '87 and 99', '72 and 108'], a: 0, e: 'd, e, f at depth 2: (6 + 9 + 11)·2 = 52; c at 3: 15; a, b at 4: 20. 52 + 15 + 20 = 87. Fixed: 36 × 3 = 108.' },
+    { c: 1, q: 'Which code is NOT prefix-free?',
+      o: ['{10, 11, 0, 101}', '{0, 10, 110, 111}', '{1, 01, 001, 000}', '{00, 01, 10}'], a: 0, e: '10 is a prefix of 101.' },
+    { q: 'Huffman merges p:2 q:3 r:3 s:4 t:8 (older first on ties, first popped is left). Total bits?',
+      o: ['44', '40', '60', '48'], a: 0, e: 'p + q → 5, r + s → 7, 5 + 7 → 12, t + 12 → 20. t = 0 (8 bits), p q r s at depth 3: (2 + 3 + 3 + 4)·3 = 36. Total 44.' },
+    { q: 'How many merges and how many tree nodes does Huffman make for n symbols?',
+      o: ['n − 1 merges; 2n − 1 nodes', 'n merges; 2n nodes', 'log n merges; n nodes', 'n − 1 merges; n nodes'], a: 0, e: 'Each merge turns two roots into one. The result is a full binary tree.' },
+    { q: 'Cost of building the Huffman tree with a binary heap for n symbols?',
+      o: ['O(n log n)', 'O(n)', 'O(n²)', 'O(2ⁿ)'], a: 0, e: 'n − 1 merges, each two pops and one push at O(log n).' },
+    { q: 'Code {00, 01, 10} is prefix-free. Why can\'t it be optimal for 3 symbols?',
+      o: ['Node 1 has one child; replacing 10 by 1 saves a bit per use', 'It isn\'t prefix-free', 'It uses too few bits', 'All codes of 3 symbols cost the same'], a: 0, e: 'An optimal tree is full: every internal node has two children.' },
+    { q: 'Four symbols all with frequency 8. What does Huffman produce?',
+      o: ['A balanced tree, 2 bits each: no saving over fixed length', 'One 1-bit code and three long ones', 'A 4-level path', '1 bit each'], a: 0, e: 'Savings come only from skewed frequencies.' }
+  ]
+},
+{
+  id: 'huff2', title: 'Huffman: proof, decoding, limits', sub: 'two lemmas, decode walk, entropy, where it loses',
+  lesson: `
+<h3>Why it's optimal</h3>
+<ul>
+<li><b>Lemma 1 (exchange):</b> some optimal tree has the two rarest symbols as sibling leaves at maximum depth. Swapping rarest x with a deepest leaf a changes cost by (f_a − f_x)(d_x − d_a) ≤ 0.</li>
+<li><b>Lemma 2 (substructure):</b> merging siblings x, y into z (f_z = f_x + f_y) gives cost(T) = cost(T′) + f_x + f_y.</li>
+<li>Induction on the number of symbols: Huffman's tree is optimal.</li>
+</ul>
+<h3>Encode and decode</h3>
+<ul>
+<li>Encode: look up each symbol and concatenate. No separators.</li>
+<li>Decode: walk from the root (0 left, 1 right); at a leaf, output it and restart at the root. O(bits).</li>
+</ul>
+<pre>codes: d 00 · e 01 · c 100 · a 1010 · b 1011 · f 11
+encode "fade" → 11·1010·00·01 = 1110100001 (10 bits)
+decode 0011101001 → 00 d · 11 f · 1010 a · 01 e = "dfae"</pre>
+<h3>Where Huffman loses</h3>
+<ul>
+<li>Never to a fixed-length code on the frequencies it was built for (fixed-length is one prefix-free tree among all).</li>
+<li><b>The wrong text:</b> a code built for English costs more on "jazzy vixen quips" than a fixed 5-bit code. Kraft: Σ 2^(−ℓ) ≤ 1, so short codewords force long ones.</li>
+<li><b>The table:</b> the decoder needs the code; on a short message with many symbols, body + table can exceed ASCII.</li>
+<li><b>Entropy</b> H = −Σ p log₂ p is the floor; Huffman is within 1 bit per symbol of it. Arithmetic coding / ANS go below Huffman.</li>
+<li>Used in DEFLATE (ZIP, gzip, PNG), JPEG, MP3. Static Huffman needs frequencies first (two passes or a header table); adaptive Huffman updates as it reads.</li>
+</ul>`,
+  qs: [
+    { c: 1, q: 'Codes: d 00 · e 01 · c 100 · a 1010 · b 1011 · f 11. Decode 0011101001.',
+      o: ['dfae', 'deaf', 'dcae', 'fade'], a: 0, e: '00 → d, 11 → f, 1010 → a, 01 → e. Restart at the root after every leaf.' },
+    { c: 1, q: 'Same codes. Encode "bead". How many bits?',
+      o: ['12', '10', '14', '8'], a: 0, e: 'b 1011 (4) + e 01 (2) + a 1010 (4) + d 00 (2) = 12: 101101101000.' },
+    { q: 'Lemma 1 swaps the rarest symbol x with a deepest leaf a. The cost change is (f_a − f_x)(d_x − d_a). Why is it ≤ 0?',
+      o: ['f_a ≥ f_x (x is rarest) and d_x ≤ d_a (a is deepest)', 'Both factors are always positive', 'Depths are equal', 'Frequencies are equal'], a: 0, e: 'A nonnegative times a nonpositive.' },
+    { q: 'Merging sibling leaves x and y into one leaf z gives tree T′. How do the costs relate?',
+      o: ['cost(T) = cost(T′) + f_x + f_y', 'cost(T) = cost(T′)', 'cost(T) = 2·cost(T′)', 'cost(T) = cost(T′) − f_z'], a: 0, e: 'x and y each sit one level deeper than z, paying one extra bit per occurrence.' },
+    { q: 'A Huffman code built from average English text is used on "jazzy vixen quips". What can happen?',
+      o: ['It can use MORE bits than a fixed-length code', 'It is always optimal for any text', 'It always beats fixed-length', 'Decoding fails'], a: 0, e: 'Rare letters got long codewords; a text full of them pays for it (Kraft inequality).' },
+    { q: 'Can Huffman ever lose to a fixed-length code on the exact frequencies it was built from?',
+      o: ['No: fixed-length is one prefix-free tree, and Huffman is optimal over all of them', 'Yes, always on 4 symbols', 'Yes, when frequencies are equal', 'Only with ties'], a: 0, e: 'With equal frequencies it ties (saves 0); it never loses.' }
+  ]
+},
+{
+  id: 'hw', title: 'HW7 + PA2 review', sub: 'contracts, tie rules, costs; GraphM and GraphL',
+  lesson: `
+<h3>Homework 7 contracts</h3>
+<ul>
+<li><b>find</b>: return the root and compress (halving or full). After find(x), x must be closer to the root if it was ≥ 2 levels below. Never changes the root.</li>
+<li><b>unite</b>: union by size; same root → return false, change nothing. <b>Tie: b's root goes under a's</b> (the first argument's root survives).</li>
+<li><b>kruskal</b>: edges in the order ACCEPTED; your union-find for test and merge; V − c edges on a disconnected graph; O(E log E).</li>
+<li><b>prim</b>: lazy, min-heap of (weight, vertex) with <code>greater&lt;&gt;</code>; returns the MST weight of s's component; add in <b>long long</b>; O(E log V).</li>
+<li><b>maxActivities</b>: earliest finish, ties by smaller index; half-open; return indices in the order taken; O(n log n).</li>
+<li><b>huffmanCodes</b>: (frequency, id) heap, smaller id on ties, first pop = left; new ids n, n+1, …; a lone symbol gets "0"; no symbols → empty; long long sums; arrays left[id], right[id], no new/delete.</li>
+<li>Large tests (10⁶ elements, 100,000 vertices, 1,000,000 edges) have time limits: write each at its stated cost.</li>
+</ul>
+<h3>PA2: one graph, two representations</h3>
+<ul>
+<li>Input file: n, then n vertex names (getline), then "from to cost" lines ending with 0; vertices 1..n; several graphs per file.</li>
+<li><b>GraphM</b>: adjacency matrix (INF = no edge). Dijkstra from EVERY source with a <b>linear scan</b>: O(V²) per source, <b>O(V³)</b> all-pairs. Stores prev_node; getPath walks back from the target.</li>
+<li>insertEdge / removeEdge return −1 for an endpoint outside 1..n, a self-loop, or a negative cost. A repeated edge overwrites.</li>
+<li><b>GraphL</b>: adjacency lists of heap-allocated EdgeNodes; <b>iterative DFS</b> with an explicit stack; BFS with a queue; destructor frees every node.</li>
+<li>Dense graphs favor the matrix scan O(V²) over the heap O(E log V).</li>
+</ul>`,
+  qs: [
+    { c: 1, q: 'HW7 unite, union by size. From singletons: unite(4,3), unite(2,1), then unite(1,3). What happens on the third call?',
+      o: ['Roots 2 and 4 tie at size 2; 4 goes under 2; size[2] = 4', '2 goes under 4', '1 goes under 3', 'Returns false'], a: 0, e: 'On a tie, b\'s root goes under a\'s: a = 1 has root 2, b = 3 has root 4.' },
+    { c: 1, q: 'HW7 huffmanCodes with frequencies 1 1 2 2 (ids 0..3). What codes come out?',
+      o: ['00 01 10 11', '0 10 110 111', '11 10 01 00', '110 111 10 0'], a: 0, e: '0+1 → 2 (id 4). Then (2, id 2), (2, id 3), (2, id 4): ids 2 and 3 merge (id 5). Then id 4 (2) + id 5 (4): left is symbols 0, 1; right is 2, 3.' },
+    { q: 'HW7 prim must add weights in long long. Why?',
+      o: ['Totals can exceed the int range on large graphs', 'priority_queue needs long long', 'Negative weights', 'It runs quicker'], a: 0, e: '10⁶ edges with large weights overflow a 32-bit int.' },
+    { q: 'HW7 huffmanCodes with ONE symbol returns what code?',
+      o: ['"0"', 'An empty string', '"1"', 'No codes'], a: 0, e: 'The contract gives a lone symbol the code "0"; no symbols give an empty vector.' },
+    { c: 1, q: 'PA2 GraphM runs Dijkstra with a linear scan (no priority queue) from every one of V sources. Total cost?',
+      o: ['O(V³)', 'O(V²)', 'O(V E log V)', 'O(V + E)'], a: 0, e: 'Each source: V rounds × O(V) scan = O(V²). Times V sources.' },
+    { q: 'PA2 GraphM.insertEdge should return −1 for which input?',
+      o: ['A self-loop, a negative cost, or an endpoint outside 1..n', 'An edge that already exists', 'A cost of 0', 'Vertex 1'], a: 0, e: 'A repeated edge just overwrites the old one.' },
+    { q: 'PA2 GraphL depth-first search has to be…',
+      o: ['Iterative, with an explicit stack', 'Recursive only', 'BFS with a queue', 'Built on the matrix'], a: 0, e: 'The spec asks for an explicit stack.' }
+  ]
+}
+];
+
+const CRAM = "<section><h2>Quiz 6 \u00b7 Mon Nov 23</h2><ul>\n<li>10 multiple-choice questions, 20 min, pen only. Name + UW NetID on the sheet.</li>\n<li>Lectures 13 and 14, Homework 7, PA2.</li></ul></section>\n<section><h2>Union-find</h2><ul>\n<li>quick-find: unite O(n), find O(1) \u00b7 quick-union: both O(n) (path of height n\u22121)</li>\n<li>plain unite: parent[find(p)] = find(q) (link ROOTS)</li>\n<li>weighted: smaller root under larger \u00b7 tie: b's root under a's \u00b7 height \u2264 log\u2082n</li>\n<li>full compression: all on path \u2192 root \u00b7 halving: each \u2192 grandparent</li>\n<li>weighting + compression: O(\u03b1(n)) amortized, \u03b1 \u2264 4</li>\n<li>unite returns false \u2192 edge closes a cycle \u00b7 components = # roots</li></ul></section>\n<section><h2>MST</h2><ul>\n<li>spanning tree: V\u22121 edges, no cycle \u00b7 distinct weights \u2192 unique MST</li>\n<li>cut property: lightest crossing edge is IN \u00b7 cycle property: heaviest on a cycle is OUT</li>\n<li>exchange: T + e makes a cycle, drop f (w(f) \u2265 w(e))</li>\n<li>MST \u2260 shortest-path tree (total vs each distance)</li>\n<li>delete k\u22121 heaviest MST edges \u2192 k clusters</li></ul></section>\n<section><h2>Kruskal</h2><ul>\n<li>sort edges; skip if find(u)==find(v); stop at V\u22121</li>\n<li>O(E log E) = O(E log V); sort dominates \u00b7 forest: V \u2212 c edges</li>\n<li>G: take 3\u20134, 1\u20132, 0\u20132, 1\u20133, 4\u20135, 5\u20136 = 29 \u00b7 skip 0\u20131, 2\u20133, 2\u20134, 3\u20135</li></ul></section>\n<section><h2>Prim</h2><ul>\n<li>lightest edge leaving the tree; lazy min-heap, skip stale pops</li>\n<li>O(E log V) heap \u00b7 O(V\u00b2) array (dense) \u00b7 only s's component</li>\n<li>vs Dijkstra: key w(u,v) instead of dist[u]+w(u,v)</li>\n<li>G from 0: 0, 2, 1, 3, 4, 5, 6 \u00b7 12 pops, 5 stale</li></ul></section>\n<section><h2>Greedy</h2><ul>\n<li>greedy-choice property + optimal substructure \u00b7 prove: exchange or matching bound \u00b7 break: counterexample</li>\n<li>one room, max requests: earliest FINISH, take if start \u2265 last finish, half-open</li>\n<li>fails: shortest first, earliest start, fewest conflicts</li>\n<li>all requests, fewest rooms: start order + min-heap of finish times = depth</li>\n<li>0/1 knapsack: no greedy works \u2192 DP \u00b7 fractional: by value/weight is optimal</li>\n<li>coins {1,3,4}, 6: greedy 3 vs 2</li></ul></section>\n<section><h2>Huffman</h2><ul>\n<li>prefix-free = symbols at leaves \u00b7 cost = \u03a3 f\u00b7depth \u00b7 optimal tree is full</li>\n<li>pop 2 lightest, merge, n\u22121 times \u00b7 O(n log n) \u00b7 2n\u22121 nodes</li>\n<li>HW7 ties: (freq, id), smaller id first, 1st pop = left 0, new ids n, n+1\u2026</li>\n<li>a2 b3 c5 d6 e9 f11 \u2192 d00 e01 f11 c100 a1010 b1011 = 87 bits (fixed 108)</li>\n<li>decode: walk 0 left / 1 right, leaf \u2192 emit, restart</li>\n<li>proof: Lemma 1 rarest deepest (exchange) \u00b7 Lemma 2 cost(T) = cost(T\u2032) + fx + fy</li>\n<li>loses on the wrong text and to the table \u00b7 entropy H = \u2212\u03a3 p log\u2082 p is the floor</li></ul></section>\n<section><h2>HW7 + PA2</h2><ul>\n<li>prim totals in long long \u00b7 lone symbol code \"0\" \u00b7 kruskal returns accept order</li>\n<li>maxActivities: ties by smaller index, return indices in order taken</li>\n<li>GraphM: matrix + scan Dijkstra from every source \u2192 O(V\u00b3) \u00b7 insertEdge \u22121: self-loop, negative, out of 1..n</li>\n<li>GraphL: lists, iterative DFS (stack), BFS (queue), free every node</li></ul></section>\n";
+
+// ---------- state ----------
+let passed = {};
+try { passed = JSON.parse(localStorage.getItem('css343q6') || '{}'); } catch (e) { passed = {}; }
+function save() { try { localStorage.setItem('css343q6', JSON.stringify(passed)); } catch (e) {} }
+
+const view = document.getElementById('view');
+const tabStudy = document.getElementById('tab-study');
+const tabCram = document.getElementById('tab-cram');
+let quiz = null; // {t, queue, cleared, total, cur, order, answered, misses}
+
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function setTab(which) { tabStudy.classList.toggle('on', which === 'study'); tabCram.classList.toggle('on', which === 'cram'); }
+
+function renderHome() {
+  setTab('study'); quiz = null;
+  const done = TOPICS.filter(t => passed[t.id]).length;
+  let h = '<div class="card"><div class="progress"><div class="qhead"><h2>Topics</h2><span class="chip ' + (done === TOPICS.length ? 'good' : 'idle') + '">' + done + ' of ' + TOPICS.length + ' passed</span></div>' +
+    '<div class="bar"><i style="width:' + (100 * done / TOPICS.length) + '%"></i></div>' +
+    '<p class="meta">Each topic: read the lesson, then answer one question at a time. A miss goes back into the queue until you get it right.</p></div>' +
+    '<div class="topics">';
+  TOPICS.forEach((t, i) => {
+    const st = passed[t.id] ? '<span class="chip good">Passed</span>' : '<span class="chip idle">' + t.qs.length + ' Qs</span>';
+    h += '<button class="topic" type="button" data-t="' + i + '"><span class="num">' + String(i + 1).padStart(2, '0') + '</span><span><span class="t">' + t.title + '</span><br><span class="s">' + t.sub + '</span></span>' + st + '</button>';
+  });
+  h += '</div>';
+  if (done) h += '<button type="button" id="reset">Reset progress</button>';
+  h += '</div>';
+  view.innerHTML = h;
+  view.querySelectorAll('.topic').forEach(b => b.onclick = () => renderLesson(+b.dataset.t));
+  const r = document.getElementById('reset'); if (r) r.onclick = () => { passed = {}; save(); renderHome(); };
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+}
+
+function renderLesson(i) {
+  setTab('study'); quiz = null;
+  const t = TOPICS[i];
+  view.innerHTML = '<div class="card lesson"><div class="qhead"><span class="chip">Topic ' + (i + 1) + ' of ' + TOPICS.length + '</span>' + (passed[t.id] ? '<span class="chip good">Passed</span>' : '') + '</div>' +
+    '<h2>' + t.title + '</h2>' + t.lesson +
+    '<div class="row"><button type="button" id="back">All topics</button><button type="button" class="primary" id="go">Quiz me on this (' + t.qs.length + ')</button></div></div>';
+  document.getElementById('back').onclick = renderHome;
+  document.getElementById('go').onclick = () => startQuiz(i);
+  window.scrollTo(0, 0);
+}
+
+function startQuiz(i) {
+  const t = TOPICS[i];
+  quiz = { i, t, queue: shuffle(t.qs.map((_, k) => k)), cleared: 0, total: t.qs.length, misses: 0, attempts: 0 };
+  renderQ();
+}
+
+function renderQ() {
+  const { t, i } = quiz;
+  if (!quiz.queue.length) return renderDone();
+  const qi = quiz.queue[0], q = t.qs[qi];
+  const order = shuffle(q.o.map((_, k) => k));
+  const letters = 'ABCD';
+  let h = '<div class="card"><div class="qhead"><span class="chip">' + t.title + '</span><span class="chip ' + (quiz.misses ? 'warn' : 'idle') + '">' + quiz.cleared + ' of ' + quiz.total + ' cleared</span></div>' +
+    '<div class="bar"><i style="width:' + (100 * quiz.cleared / quiz.total) + '%"></i></div>' +
+    '<p class="qtext">' + esc(q.q) + '</p><div class="opts">';
+  order.forEach((k, pos) => { h += '<button class="opt" type="button" data-k="' + k + '"><span class="k">' + letters[pos] + '</span><span>' + esc(q.o[k]) + '</span></button>'; });
+  h += '</div><div id="fb"></div><div class="row"><button type="button" id="lesson">Back to lesson</button></div></div>';
+  view.innerHTML = h;
+  document.getElementById('lesson').onclick = () => renderLesson(i);
+  view.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.k, q));
+}
+
+function answer(k, q) {
+  const ok = k === q.a;
+  quiz.attempts++;
+  view.querySelectorAll('.opt').forEach(b => {
+    b.disabled = true;
+    const bk = +b.dataset.k;
+    if (bk === q.a) b.classList.add('right');
+    else if (bk === k) b.classList.add('wrong');
+  });
+  const cur = quiz.queue.shift();
+  if (ok) quiz.cleared++; else { quiz.misses++; quiz.queue.push(cur); }
+  const fb = document.getElementById('fb');
+  fb.innerHTML = '<div class="explain ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? 'Correct.' : 'Not quite. This one comes back later.') + '</b><span>' + esc(q.e) + '</span></div>' +
+    '<div class="row" style="margin-top:10px"><button type="button" class="primary" id="next">' + (quiz.queue.length ? 'Next question' : 'Finish topic') + '</button></div>';
+  const n = document.getElementById('next'); n.onclick = renderQ; n.focus();
+}
+
+function renderDone() {
+  const { t, i } = quiz;
+  passed[t.id] = true; save();
+  const first = quiz.total - Math.min(quiz.misses, quiz.total);
+  const next = TOPICS.findIndex((x, j) => j > i && !passed[x.id]);
+  const anyLeft = TOPICS.findIndex(x => !passed[x.id]);
+  const target = next >= 0 ? next : anyLeft;
+  let h = '<div class="card"><span class="chip good">Topic passed</span><h2>' + t.title + '</h2>' +
+    '<p>You cleared all ' + quiz.total + ' questions in ' + quiz.attempts + ' attempts' + (quiz.misses ? ' (' + quiz.misses + ' miss' + (quiz.misses > 1 ? 'es' : '') + ' requeued).' : ', no misses.') + '</p>' +
+    '<div class="row"><button type="button" id="home">All topics</button>';
+  if (target >= 0) h += '<button type="button" class="primary" id="nxt">Next: ' + TOPICS[target].title + '</button>';
+  else h += '<button type="button" class="primary" id="cram">Open the cram sheet</button>';
+  h += '</div></div>';
+  view.innerHTML = h;
+  document.getElementById('home').onclick = renderHome;
+  if (target >= 0) document.getElementById('nxt').onclick = () => renderLesson(target);
+  else document.getElementById('cram').onclick = renderCram;
+  window.scrollTo(0, 0);
+}
+
+function renderCram() {
+  setTab('cram'); quiz = null;
+  view.innerHTML = '<div class="cram">' + CRAM + '</div>';
+  if (location.hash !== '#cram') history.replaceState(null, '', '#cram');
+  window.scrollTo(0, 0);
+}
+
+tabStudy.onclick = renderHome;
+tabCram.onclick = renderCram;
+window.addEventListener('hashchange', () => { if (location.hash === '#cram') renderCram(); });
+if (location.hash === '#cram') renderCram(); else renderHome();
+</script>
+</body>
+</html>
