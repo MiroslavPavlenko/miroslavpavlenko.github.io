@@ -1,136 +1,197 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Miroslav Pavlenko</title>
-
-  <!-- Fonts & Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
-  />
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
-    rel="stylesheet"
-  />
-  <link
-    rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
-  />
-
-  <!-- CSS -->
-  <link rel="stylesheet" href="webdevelopmen.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="See The Future Contracting website — front-end development and design by Miroslav Pavlenko.">
+  <title>Web Development | Miroslav Pavlenko</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #101012;
+      --surface: #1b1b20;
+      --card: #141417;
+      --accent: #ff4747;
+      --accent-hover: #ff7070;
+      --text: #f5f5f5;
+      --secondary: #adadb5;
+      --border: #33333b;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 110px; background: var(--background); }
+    body { margin: 0; background: var(--background); color: var(--text); font: 14px/1.7 'JetBrains Mono', monospace; }
+    h1,h2,h3,p { margin-top: 0; }
+    h1 { font-size: clamp(30px,5vw,48px); line-height: 1.2; margin-bottom: 12px; overflow-wrap: anywhere; }
+    h2 { font-size: 26px; line-height: 1.3; margin-bottom: 24px; }
+    h3 { font-size: 18px; margin-bottom: 8px; }
+    p,li { color: var(--secondary); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 7px; }
+    header { position: sticky; top: 0; z-index: 100; background: rgba(16,16,18,.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    nav { max-width: 1200px; margin: auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .logo { font-size: 24px; font-weight: 700; color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 24px; }
+    .nav-links a { color: var(--secondary); font-size: 13px; }
+    .nav-links a:hover { color: var(--accent); }
+    main { width: 100%; max-width: 1200px; margin: auto; padding: 32px 24px; display: flex; flex-direction: column; gap: 28px; }
+    section { min-width: 0; width: 100%; padding: 32px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+    .section-title { border-left: 4px solid var(--accent); padding-left: 14px; }
+    .hero { padding: 64px 40px; background: linear-gradient(135deg,#1b1b20,#191417); }
+    .intro { color: var(--accent); font-size: 14px; font-weight: 700; letter-spacing: 2px; margin-bottom: 16px; }
+    .subtitle { color: var(--accent); font-size: clamp(16px,3vw,23px); font-weight: 700; margin-bottom: 20px; }
+    .hero-description { max-width: 750px; }
+    .buttons { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border: 1px solid var(--accent); border-radius: 7px; background: var(--accent); color: var(--background); font: inherit; font-weight: 700; transition: .2s ease; }
+    .button:hover { background: var(--accent-hover); color: var(--background); transform: translateY(-2px); }
+    .button-outline { background: transparent; color: var(--text); border-color: var(--border); }
+    .button-outline:hover { background: var(--card); color: var(--accent); border-color: var(--accent); }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+    .tag { background: #26262c; color: var(--secondary); border: 1px solid var(--border); border-radius: 5px; font-size: 11px; padding: 5px 10px; }
+    .info-grid,.features-grid,.preview-gallery { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+    .info-card,.feature-card { min-width: 0; padding: 24px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; }
+    .info-card { border-left: 3px solid var(--accent); }
+    .info-card p,.feature-card p { margin-bottom: 0; }
+    .note { margin-top: 24px; padding: 16px 20px; background: var(--card); color: var(--secondary); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; font-size: 12px; }
+    .note strong { color: var(--accent); }
+    .gallery-card { min-width: 0; margin: 0; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: border-color .2s ease; }
+    .gallery-card:hover { border-color: var(--accent); }
+    .gallery-card.featured { grid-column: 1 / -1; }
+    .image-link { display: flex; align-items: center; justify-content: center; width: 100%; background: var(--background); overflow: hidden; }
+    .preview-image { display: block; width: 100%; aspect-ratio: 16/10; object-fit: contain; transition: opacity .2s ease; }
+    .featured .preview-image { aspect-ratio: 16/9; max-height: 620px; }
+    .image-link:hover .preview-image { opacity: .85; }
+    .gallery-content { padding: 24px; border-top: 1px solid var(--border); }
+    .gallery-content p { font-size: 13px; margin: 0; }
+    .gallery-label { display: block; color: var(--accent); font-size: 11px; margin-bottom: 8px; }
+    .feature-card h3 { font-size: 16px; }
+    .feature-card p { font-size: 13px; }
+    .icons { display: flex; flex-wrap: wrap; gap: 14px; }
+    .icon { min-width: 85px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 7px; }
+    .icon i { font-size: 44px; line-height: 1; }
+    .icon span { color: var(--secondary); font-size: 11px; }
+    #contact { text-align: center; padding: 40px 24px; }
+    #contact .buttons { justify-content: center; }
+    footer { text-align: center; color: var(--secondary); font-size: 12px; padding: 30px 20px; border-top: 1px solid var(--border); }
+    @media(max-width:750px) {
+      main { padding: 16px; gap: 18px; }
+      section { padding: 22px; }
+      .hero { padding: 36px 22px; }
+      .info-grid,.features-grid,.preview-gallery { grid-template-columns: 1fr; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 11px; }
+      nav { padding: 12px 16px; }
+      .gallery-content,.info-card,.feature-card { padding: 18px; }
+    }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  </style>
 </head>
-
 <body>
-  <main>
-    <div class="container portfolio">
-        <a href="index.html" class="button">
-                <span class="material-symbols-outlined">
-                    home
-                </span>
-        </a>
-    <h1>Web Development</h1>
-    </div>
-
-    <div class="container portfolio">
-        
-    
-        <h2>See The Future Contracting - Website Design</h2>
-        <p>
-            This repository contains the website I designed and developed for See The Future Contracting, 
-            a licensed and bonded remodeling and handyman company serving Seattle, King, and Snohomish counties.
-        </p>
-
-        <h2>Role</h2>
-        <p>Front-End Developer & Designer</p>
-
-        <h2>Project Overview</h2>
-        <p>
-            The website was created to showcase the company’s professional remodeling, handyman, and deck construction services.
-            It included pages for service descriptions, completed projects, testimonials, and a built-in estimate request form.
-        </p>
-
-        <dl style="color: #b0b0b0;">
-            Note: The live website is no longer active.  
-            This repository serves as a portfolio example of my front-end development and design work.
-        </dl>
-
-        <h2>Website Preview</h2>
-
-      <div class="preview-gallery">
-          <h3>Home Page</h3>
-          <img src="./images/seethefuture1.jpg"
-               alt="See The Future Contracting Home Page"
-               class="preview-image hero" />
-        
-          <h3>Handyman & Remodeling Services</h3>
-          <img src="./images/remodeling.png"
-               alt="See The Future Contracting - Remodeling"
-               class="preview-image hero" />
-        
-          <h3>Deck Services</h3>
-          <img src="./images/decks.png"
-               alt="See The Future Contracting - Decks"
-               class="preview-image" />
-        
-          <h3>Estimate Request Form</h3>
-          <img src="./images/estimateform.png"
-               alt="See The Future - Estimate Form"
-               class="preview-image" />
-        
-          <h3>Project Gallery</h3>
-          <img src="./images/gallery.png"
-               alt="See The Future - Gallery"
-               class="preview-image" />
+  <header>
+    <nav aria-label="Main navigation">
+      <a href="index.html#home" class="logo" aria-label="Home">MP.</a>
+      <div class="nav-links">
+        <a href="index.html#about">About</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#education">Education</a>
+        <a href="index.html#contact">Contact</a>
       </div>
-
-
-        <h2>Key Features</h2>
-        
-        <p>Home Page – Highlights company expertise and service areas</p>
-        <p>Handyman & Remodeling – Detailed sections for kitchen, bathroom, flooring, and wall repair</p>
-        <p>Deck Services – Custom decks, porches, and outdoor living features</p>
-        <p>Get Estimate Form – Contact and image upload for project requests</p>
-        <p>Customer Testimonials – Integrated photos and reviews from real clients</p>
-
-        <h2>Technologies Used</h2>
-
-        <div class="icons">
-            <span class="icon" data-name="HTML">
-                <img
-                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg"
-                />
-            </span>
-            <span class="icon" data-name="CSS">
-                <img
-                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg"
-                />
-            </span>
-            <span class="icon" data-name="JavaScript">
-                <img
-                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
-                />
-            </span>
-
-        </div>
-
-        <h2>Purpose</h2>
-
-        <p>This website was built to give See The Future Contracting
-             a professional and trustworthy online presence
-              — helping clients explore services, view past projects, and easily request estimates.</p>
-
-    </div>
-
-
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <p class="intro">PORTFOLIO / WEB DEVELOPMENT</p>
+      <h1>See The Future Contracting</h1>
+      <p class="subtitle">Website Design &amp; Front-End Development</p>
+      <p class="hero-description">A professional business website I designed and developed for a licensed and bonded remodeling and handyman company serving Seattle, King County, and Snohomish County.</p>
+      <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Web Design</span></div>
+      <div class="buttons">
+        <a class="button button-outline" href="index.html#projects">&larr; Back to Portfolio</a>
+        <a class="button" href="#gallery">View Screenshots</a>
+      </div>
+    </section>
+    <section id="overview">
+      <h2 class="section-title">Project Overview</h2>
+      <p>The website showcases remodeling, handyman, and deck construction services. It includes dedicated service pages, completed project galleries, customer testimonials, and an estimate request form with image upload fields.</p>
+      <div class="info-grid">
+        <article class="info-card"><h3>My Role</h3><p>Front-End Developer &amp; Designer</p></article>
+        <article class="info-card"><h3>Client</h3><p>See The Future Contracting</p></article>
+        <article class="info-card"><h3>Project Type</h3><p>Professional Business Website</p></article>
+        <article class="info-card"><h3>Employment Period</h3><p>2022 – 2024</p></article>
+      </div>
+      <div class="note"><strong>Project status:</strong> The original live website is no longer active. The screenshots below document my front-end development and design work.</div>
+    </section>
+    <section id="gallery">
+      <h2 class="section-title">Website Preview</h2>
+      <p>Select any screenshot to view the original image at full resolution.</p>
+      <div class="preview-gallery">
+        <figure class="gallery-card featured">
+          <a href="images/seethefuture1.jpg" target="_blank" rel="noopener noreferrer" class="image-link"><img src="images/seethefuture1.jpg" alt="See The Future Contracting home page" class="preview-image" loading="lazy"></a>
+          <figcaption class="gallery-content"><span class="gallery-label">01 / HOME PAGE</span><h3>Home Page</h3><p>Introduces the company, its expertise, and service areas.</p></figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a href="images/remodeling.png" target="_blank" rel="noopener noreferrer" class="image-link"><img src="images/remodeling.png" alt="Handyman and remodeling services" class="preview-image" loading="lazy"></a>
+          <figcaption class="gallery-content"><span class="gallery-label">02 / SERVICES</span><h3>Handyman &amp; Remodeling</h3><p>Service information for kitchens, bathrooms, flooring, and home repairs.</p></figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a href="images/decks.png" target="_blank" rel="noopener noreferrer" class="image-link"><img src="images/decks.png" alt="Deck construction services" class="preview-image" loading="lazy"></a>
+          <figcaption class="gallery-content"><span class="gallery-label">03 / SERVICES</span><h3>Deck Services</h3><p>Custom decks, porches, and outdoor living features.</p></figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a href="images/estimateform.png" target="_blank" rel="noopener noreferrer" class="image-link"><img src="images/estimateform.png" alt="Estimate request form" class="preview-image" loading="lazy"></a>
+          <figcaption class="gallery-content"><span class="gallery-label">04 / CUSTOMER FORM</span><h3>Estimate Request Form</h3><p>Contact information, project descriptions, and reference image fields.</p></figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <a href="images/gallery.png" target="_blank" rel="noopener noreferrer" class="image-link"><img src="images/gallery.png" alt="Completed construction project gallery" class="preview-image" loading="lazy"></a>
+          <figcaption class="gallery-content"><span class="gallery-label">05 / PORTFOLIO</span><h3>Project Gallery</h3><p>Displays completed construction and remodeling projects.</p></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="features">
+      <h2 class="section-title">Key Features</h2>
+      <div class="features-grid">
+        <article class="feature-card"><h3>Business Landing Page</h3><p>Company expertise, service areas, and essential business information.</p></article>
+        <article class="feature-card"><h3>Service Pages</h3><p>Dedicated remodeling, handyman, and deck construction information.</p></article>
+        <article class="feature-card"><h3>Project Gallery</h3><p>Visual showcase of completed projects.</p></article>
+        <article class="feature-card"><h3>Estimate Request Form</h3><p>Contact and image upload fields for customer project requests.</p></article>
+        <article class="feature-card"><h3>Customer Testimonials</h3><p>Customer reviews and photographs.</p></article>
+        <article class="feature-card"><h3>User Interface Design</h3><p>Consistent visual elements, organized content, and clear navigation.</p></article>
+      </div>
+    </section>
+    <section id="technologies">
+      <h2 class="section-title">Technologies Used</h2>
+      <div class="icons">
+        <div class="icon"><i class="devicon-html5-plain colored" aria-hidden="true"></i><span>HTML5</span></div>
+        <div class="icon"><i class="devicon-css3-plain colored" aria-hidden="true"></i><span>CSS3</span></div>
+        <div class="icon"><i class="devicon-javascript-plain colored" aria-hidden="true"></i><span>JavaScript</span></div>
+      </div>
+      <div class="tags"><span class="tag">Front-End Development</span><span class="tag">Web Design</span><span class="tag">Form Development</span><span class="tag">Website Maintenance</span></div>
+    </section>
+    <section id="contributions">
+      <h2 class="section-title">My Contributions</h2>
+      <ul><li>Designed and developed the company website using HTML, CSS, and JavaScript.</li><li>Created service pages, project galleries, and the estimate request form.</li><li>Updated and maintained website content and navigation.</li></ul>
+      <p>The project was created to help customers explore services, view past projects, and request estimates through a professional online presence.</p>
+    </section>
+    <section id="contact">
+      <h2>Interested in My Other Projects?</h2>
+      <p>Explore my software engineering and game development work, or contact me directly.</p>
+      <div class="buttons">
+        <a href="index.html#projects" class="button">&larr; Back to Portfolio</a>
+        <a href="mailto:miroslavpavlenko@yahoo.com" class="button button-outline">Send Email</a>
+        <a href="https://github.com/MiroslavPavlenko" target="_blank" rel="noopener noreferrer" class="button button-outline">GitHub</a>
+      </div>
+    </section>
   </main>
-
-  
+  <footer>&copy; <span id="year">2026</span> Miroslav Pavlenko. All rights reserved.</footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
-
-<footer>&copy; Miroslav Pavlenko 2025. All rights reserved.</footer>
 </html>
