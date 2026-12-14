@@ -2,717 +2,1497 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="Miroslav Pavlenko - Software Engineering, Game Development, and IT Portfolio." />
+    <title>Miroslav Pavlenko | Software & Game Developer</title>
 
-  <title>Miroslav Pavlenko | Software & Game Developer</title>
+    <meta name="description"
+          content="Miroslav Pavlenko - Software Engineering and Game Development Portfolio">
 
-  <!-- Fonts & Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap"
+          rel="stylesheet">
 
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
+    <style>
 
-  <link rel="stylesheet" href="index.css" />
+        /* ==================== COLORS ==================== */
 
-  <style>
-    :root {
-      --skill-size: 44px;
-    }
+        :root {
+            --background: #101012;
+            --surface: #1b1b20;
+            --card: #141417;
+            --accent: #ff4747;
+            --accent-hover: #ff7070;
+            --text: #f5f5f5;
+            --secondary: #adadb5;
+            --border: #33333b;
+            --radius: 12px;
+        }
 
-    .icon i {
-      font-size: var(--skill-size) !important;
-      line-height: 1;
-      display: inline-block;
-    }
+        * {
+            box-sizing: border-box;
+        }
 
-    .subtitle {
-      font-size: 1.1rem;
-      opacity: 0.85;
-    }
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
 
-    .description {
-      line-height: 1.7;
-      text-align: left;
-    }
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 14px;
+            line-height: 1.7;
+        }
 
-    .project-card,
-    .experience-card {
-      padding: 20px;
-      margin: 15px 0;
-      border: 1px solid rgba(128, 128, 128, 0.4);
-      border-radius: 8px;
-      text-align: left;
-      overflow-wrap: anywhere;
-    }
+        h1, h2, h3, p {
+            margin-top: 0;
+        }
 
-    .project-card h2,
-    .experience-card h2 {
-      font-size: 1.2rem;
-      margin-bottom: 8px;
-    }
+        h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            line-height: 1.2;
+        }
 
-    .date {
-      font-size: 0.85rem;
-      opacity: 0.7;
-    }
+        h2 {
+            font-size: 26px;
+            margin-bottom: 24px;
+        }
 
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 15px 0;
-    }
+        h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
 
-    .tag {
-      padding: 5px 10px;
-      border: 1px solid rgba(128, 128, 128, 0.5);
-      border-radius: 5px;
-      font-size: 0.8rem;
-    }
+        p, li {
+            color: var(--secondary);
+        }
 
-    .project-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 15px;
-    }
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
 
-    .experience-card ul {
-      padding-left: 20px;
-      line-height: 1.7;
-    }
+        a:hover {
+            color: var(--accent-hover);
+        }
 
-    .navigation {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 15px;
-      margin: 20px 0;
-    }
+        ul {
+            padding-left: 20px;
+        }
 
-    html {
-      scroll-behavior: smooth;
-    }
-  </style>
+        li {
+            margin-bottom: 7px;
+        }
+
+        /* ==================== NAVIGATION ==================== */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(16, 16, 18, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: auto;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            color: var(--secondary);
+            font-size: 13px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* ==================== LAYOUT ==================== */
+
+        main {
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        section {
+            width: 100%;
+            padding: 32px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        .section-title {
+            border-left: 4px solid var(--accent);
+            padding-left: 14px;
+        }
+
+        /* ==================== HERO ==================== */
+
+        .hero {
+            padding: 64px 40px;
+            background: linear-gradient(
+                135deg,
+                #1b1b20,
+                #191417
+            );
+        }
+
+        .intro {
+            color: var(--accent);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: var(--accent);
+            font-size: clamp(16px, 3vw, 23px);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero-description {
+            max-width: 750px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 24px;
+            margin: 20px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-info a {
+            color: var(--secondary);
+        }
+
+        /* ==================== BUTTONS ==================== */
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            border: 1px solid var(--accent);
+            border-radius: 7px;
+            background: var(--accent);
+            color: var(--background);
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .button:hover {
+            background: var(--accent-hover);
+            color: var(--background);
+            transform: translateY(-2px);
+        }
+
+        .button-outline {
+            background: transparent;
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .button-outline:hover {
+            background: var(--card);
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* ==================== SOCIAL LINKS ==================== */
+
+        .social {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 24px;
+            margin-top: 28px;
+        }
+
+        .social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            transition: 0.2s ease;
+        }
+
+        .social a:hover {
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .social i {
+            font-size: 30px;
+        }
+
+        .itch-icon {
+            width: 30px;
+            height: 30px;
+            filter: invert(1);
+        }
+
+        /* ==================== PROJECTS ==================== */
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .project-card {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: 0.2s ease;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent);
+        }
+
+        .project-content {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-image {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+        }
+
+        .project-banner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 180px;
+            padding: 20px;
+            text-align: center;
+            background: #22222a;
+            color: var(--accent);
+            font-size: 24px;
+            font-weight: 700;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .beat-banner {
+            background: linear-gradient(
+                135deg, #301c29, #17171d
+            );
+        }
+
+        .abyss-banner {
+            background: linear-gradient(
+                135deg, #29213f, #17171d
+            );
+            color: #b5a0ff;
+        }
+
+        .project-role {
+            color: var(--accent);
+            font-size: 12px;
+        }
+
+        .project-content .buttons {
+            margin-top: auto;
+            padding-top: 16px;
+        }
+
+        .wide-card {
+            grid-column: 1 / -1;
+        }
+
+        /* ==================== EXPERIENCE ==================== */
+
+        .experience-card {
+            padding: 24px;
+            margin-bottom: 16px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            border-radius: 8px;
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+        }
+
+        .role {
+            color: var(--text);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .date {
+            color: var(--secondary);
+            font-size: 12px;
+        }
+
+        .experience-card ul {
+            margin-bottom: 0;
+        }
+
+        /* ==================== SKILLS ==================== */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .skill-group {
+            min-width: 0;
+            background: var(--card);
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .skill-group h3 {
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .icons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .icon {
+            min-width: 65px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            transition: 0.2s ease;
+        }
+
+        .icon:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .icon i {
+            font-size: 34px;
+            line-height: 1;
+        }
+
+        .icon img {
+            width: 34px;
+            height: 34px;
+            object-fit: contain;
+        }
+
+        .icon span {
+            font-size: 10px;
+            color: var(--secondary);
+            text-align: center;
+        }
+
+        /* ==================== TAGS ==================== */
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 16px 0;
+        }
+
+        .tag {
+            background: #26262c;
+            color: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-size: 11px;
+            padding: 5px 10px;
+        }
+
+        /* ==================== EDUCATION ==================== */
+
+        .education-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .education-card {
+            padding: 24px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .achievement {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* ==================== CONTACT ==================== */
+
+        #contact {
+            text-align: center;
+            padding: 40px 24px;
+        }
+
+        #contact .buttons {
+            justify-content: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--secondary);
+            font-size: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 5px;
+        }
+
+        /* ==================== MOBILE ==================== */
+
+        @media (max-width: 750px) {
+
+            main {
+                padding: 16px;
+                gap: 18px;
+            }
+
+            section {
+                padding: 22px;
+            }
+
+            .hero {
+                padding: 36px 22px;
+            }
+
+            .project-grid,
+            .skills-grid,
+            .education-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            nav {
+                padding: 12px 16px;
+            }
+
+            .project-content,
+            .experience-card,
+            .education-card {
+                padding: 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none !important;
+            }
+        }
+
+    </style>
 </head>
 
 <body>
-  <main>
 
-    <!-- ==================== PROFILE ==================== -->
+    <!-- ==================== NAVIGATION ==================== -->
 
-    <div class="container" id="home">
+    <header>
+        <nav>
 
-      <h1>Miroslav Pavlenko</h1>
+            <a href="#home" class="logo">MP.</a>
 
-      <p class="subtitle">
-        Software Engineer | Game Developer
-      </p>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#experience">Experience</a>
+                <a href="#skills">Skills</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+            </div>
 
-      <p>
-        Computer Science & Software Engineering
-        <br />
-        University of Washington Bothell
-      </p>
+        </nav>
+    </header>
 
-      <p>Mill Creek, Washington</p>
+    <main>
 
-      <p>
-        <a href="mailto:miroslavpavlenko@yahoo.com">
-          miroslavpavlenko@yahoo.com
-        </a>
-      </p>
+        <!-- ==================== HOME ==================== -->
 
-      <p>
-        <a href="tel:+19362304921">
-          +1 936 230 4921
-        </a>
-      </p>
+        <section class="hero" id="home">
 
-      <!-- Social Links -->
+            <p class="intro">HELLO, I'M</p>
 
-      <p class="social">
+            <h1>Miroslav Pavlenko</h1>
 
-        <a href="https://www.linkedin.com/in/miroslavpavlenko/"
-           target="_blank"
-           rel="noopener noreferrer"
-           aria-label="LinkedIn">
+            <p class="subtitle">
+                Software Engineer & Game Developer
+            </p>
 
-          <i class="devicon-linkedin-plain icon-size"></i>
-        </a>
+            <p class="hero-description">
+                Computer Science & Software Engineering student
+                at the University of Washington Bothell.
+                Passionate about building games, software systems,
+                and interactive experiences.
+            </p>
 
-        <a href="https://github.com/MiroslavPavlenko"
-           target="_blank"
-           rel="noopener noreferrer"
-           aria-label="GitHub">
+            <p>
+                Mill Creek, Washington | Graduating Spring 2027
+            </p>
 
-          <i class="devicon-github-original icon-size"></i>
-        </a>
+            <div class="contact-info">
 
-        <a href="https://breadsoftgame.itch.io/"
-           target="_blank"
-           rel="noopener noreferrer"
-           aria-label="Itch.io">
+                <a href="mailto:miroslavpavlenko@yahoo.com">
+                    miroslavpavlenko@yahoo.com
+                </a>
 
-          <img
-            src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/itchdotio.svg"
-            alt="Itch.io"
-            class="icon-size itch-icon"
-          />
-        </a>
+                <a href="tel:+19362304921">
+                    +1 936 230 4921
+                </a>
 
-      </p>
+            </div>
 
-      <!-- Resume -->
+            <div class="buttons">
 
-      <a href="Pavlenko-Miroslav-Resume.pdf"
-         target="_blank"
-         class="button">
-        View Résumé
-      </a>
+                <a href="Pavlenko-Miroslav-Resume.pdf"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="button">
+                    View Résumé
+                </a>
 
-      <!-- Navigation -->
+                <a href="#projects"
+                   class="button button-outline">
+                    View Projects
+                </a>
 
-      <nav class="navigation">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#education">Education</a>
-      </nav>
+            </div>
 
-    </div>
+            <div class="social">
 
-    <!-- ==================== ABOUT ==================== -->
+                <a href="https://www.linkedin.com/in/miroslavpavlenko/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="LinkedIn">
 
-    <div class="container" id="about">
+                    <i class="devicon-linkedin-plain"></i>
 
-      <h1>About Me</h1>
+                </a>
 
-      <p class="description">
-        I am a Computer Science and Software Engineering student
-        at the University of Washington Bothell, with an expected
-        graduation date of Spring 2027.
-      </p>
+                <a href="https://github.com/MiroslavPavlenko"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="GitHub">
 
-      <p class="description">
-        My experience includes software development, gameplay
-        programming, IT infrastructure, computer networking,
-        and artificial intelligence evaluation.
-      </p>
+                    <i class="devicon-github-original"></i>
 
-      <p class="description">
-        I am currently a Game Development Intern at Games For Love,
-        an AI Trainer at Handshake, and a Club Officer and Game Design
-        Team Lead at Husky Game Dev.
-      </p>
-
-      <p class="description">
-        As an independent game developer, I develop games using
-        Unity and C#, focusing on gameplay mechanics, software
-        systems, rapid prototyping, and interactive experiences.
-      </p>
-
-      <p class="description">
-        I am interested in opportunities in software engineering,
-        gameplay programming, game development, and related
-        technical fields.
-      </p>
-
-    </div>
-
-    <!-- ==================== PROJECTS ==================== -->
-
-    <div class="container portfolio" id="projects">
-
-      <h1>Featured Projects</h1>
-
-      <!-- Beat To The Beat -->
-
-      <article class="project-card">
-
-        <h2>Beat To The Beat</h2>
+                </a>
 
-        <p class="date">
-          December 2026 | Team Project
-        </p>
+                <a href="https://breadsoftgame.itch.io/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Itch.io">
 
-        <p>
-          Game Designer | Programmer | Pixel Artist
-        </p>
+                    <img
+                        src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/itchdotio.svg"
+                        class="itch-icon"
+                        alt="Itch.io">
 
-        <p class="description">
-          A 2D music-themed action roguelike developed by a
-          three-person team for the University of Washington
-          Bothell HGD 2026 Music Game Jam.
-        </p>
-
-        <ul>
-          <li>Designed and developed gameplay mechanics.</li>
-          <li>Implemented combat and rhythm-based systems.</li>
-          <li>Contributed to boss encounters and animations.</li>
-          <li>Created pixel art and visual assets.</li>
-          <li>Collaborated with programmers and sound designers.</li>
-        </ul>
-
-        <div class="tags">
-          <span class="tag">Unity</span>
-          <span class="tag">C#</span>
-          <span class="tag">Git</span>
-          <span class="tag">Aseprite</span>
-          <span class="tag">Game Design</span>
-        </div>
-
-        <div class="project-buttons">
+                </a>
 
-          <a href="https://breadsoftgame.itch.io/beat-to-the-beat"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="button">
-            Play Game
-          </a>
-
-        </div>
+            </div>
 
-      </article>
-
-      <!-- Abyss Climber -->
-
-      <article class="project-card">
-
-        <h2>Abyss Climber</h2>
+        </section>
 
-        <p class="date">
-          2026 | Independent Project
-        </p>
+        <!-- ==================== ABOUT ==================== -->
 
-        <p>
-          Game Developer | Programmer | Game Designer
-        </p>
+        <section id="about">
 
-        <p class="description">
-          A 2D precision platformer inspired by Celeste,
-          featuring challenging movement mechanics and an
-          atmospheric underground environment.
-        </p>
+            <h2 class="section-title">About Me</h2>
 
-        <ul>
-          <li>Developed a custom player movement controller.</li>
-          <li>Implemented wall jumping, sliding, and grabbing.</li>
-          <li>Developed stamina and dash mechanics.</li>
-          <li>Implemented coyote time and jump buffering.</li>
-          <li>Developed checkpoint and save systems.</li>
-          <li>Implemented camera and room transitions.</li>
-          <li>Designed and playtested platforming levels.</li>
-        </ul>
+            <p>
+                I am a Computer Science and Software Engineering
+                student at the University of Washington Bothell,
+                with experience in software development, game
+                development, computer networking, IT infrastructure,
+                and artificial intelligence evaluation.
+            </p>
 
-        <div class="tags">
-          <span class="tag">Unity</span>
-          <span class="tag">C#</span>
-          <span class="tag">Git</span>
-          <span class="tag">Aseprite</span>
-          <span class="tag">2D Physics</span>
-        </div>
+            <p>
+                I currently work as an AI Trainer at Handshake,
+                participate in a Game Development Internship at
+                Games For Love, and serve as a Club Officer and
+                Game Design Team Lead at Husky Game Dev.
+            </p>
 
-        <div class="project-buttons">
+            <p>
+                As an independent game developer, I create games
+                using Unity and C#, focusing on gameplay programming,
+                player mechanics, combat systems, game design,
+                and software architecture.
+            </p>
 
-          <a href="https://breadsoftgame.itch.io/abyss-climber"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="button">
-            Play Game
-          </a>
+            <p>
+                I am currently seeking opportunities in software
+                engineering, gameplay programming, and game development.
+            </p>
 
-        </div>
+        </section>
 
-      </article>
+        <!-- ==================== PROJECTS ==================== -->
 
-      <!-- Student Record System -->
+        <section id="projects">
 
-      <article class="project-card">
+            <h2 class="section-title">Featured Projects</h2>
 
-        <h2>Student Record System</h2>
+            <div class="project-grid">
 
-        <p class="description">
-          An object-oriented Java desktop application designed
-          to manage student and staff records using a cloud-hosted
-          MySQL database.
-        </p>
+                <!-- Beat To The Beat -->
 
-        <ul>
-          <li>Developed an object-oriented Java application.</li>
-          <li>Created a graphical interface using Java Swing.</li>
-          <li>Implemented record creation, searching, and removal.</li>
-          <li>Integrated MySQL with AWS RDS.</li>
-        </ul>
+                <article class="project-card">
 
-        <div class="tags">
-          <span class="tag">Java</span>
-          <span class="tag">MySQL</span>
-          <span class="tag">AWS RDS</span>
-          <span class="tag">OOP</span>
-        </div>
+                    <!-- Replace this banner with a gameplay image if available -->
 
-      </article>
+                    <div class="project-banner beat-banner">
+                        BEAT TO THE BEAT
+                    </div>
 
-      <!-- Additional Projects -->
+                    <div class="project-content">
 
-      <div class="dropdown">
+                        <h3>Beat To The Beat</h3>
 
-        <button class="button">
-          More Projects ▼
-        </button>
+                        <p class="date">
+                            December 2026 | Team Project
+                        </p>
 
-        <div class="dropdown-content">
-          <a href="webdevelopment.html">Web Development</a>
+                        <p class="project-role">
+                            Game Designer / Programmer / Pixel Artist
+                        </p>
 
-          <a href="https://github.com/MiroslavPavlenko"
-             target="_blank"
-             rel="noopener noreferrer">
-            GitHub Projects
-          </a>
+                        <p>
+                            A 2D rhythm-based action roguelike developed
+                            by a three-person team for the UW Bothell
+                            HGD 2026 Music Game Jam.
+                        </p>
 
-          <a href="https://breadsoftgame.itch.io/"
-             target="_blank"
-             rel="noopener noreferrer">
-            Unity Games
-          </a>
+                        <ul>
+                            <li>Gameplay mechanics and systems design.</li>
+                            <li>Combat and rhythm-based programming.</li>
+                            <li>Boss encounters and character animations.</li>
+                            <li>Pixel art and visual assets.</li>
+                            <li>Collaborative game development.</li>
+                        </ul>
 
-        </div>
+                        <div class="tags">
 
-      </div>
+                            <span class="tag">Unity</span>
+                            <span class="tag">C#</span>
+                            <span class="tag">Git</span>
+                            <span class="tag">Aseprite</span>
+                            <span class="tag">Game Design</span>
 
-    </div>
+                        </div>
 
-    <!-- ==================== EXPERIENCE ==================== -->
+                        <div class="buttons">
 
-    <div class="container" id="experience">
+                            <a href="https://breadsoftgame.itch.io/beat-to-the-beat"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="button">
+                                Play Game
+                            </a>
 
-      <h1>Professional Experience</h1>
+                        </div>
 
-      <article class="experience-card">
+                    </div>
 
-        <h2>Games For Love</h2>
+                </article>
 
-        <strong>Game Development Intern</strong>
+                <!-- Abyss Climber -->
 
-        <p class="date">
-          October 2026 – Present
-        </p>
+                <article class="project-card">
 
-        <ul>
-          <li>Participate in collaborative game development.</li>
-          <li>Work within a multidisciplinary development environment.</li>
-          <li>Contribute to team-based project development.</li>
-        </ul>
+                    <!-- Replace this banner with a gameplay image if available -->
 
-      </article>
+                    <div class="project-banner abyss-banner">
+                        ABYSS CLIMBER
+                    </div>
 
-      <article class="experience-card">
+                    <div class="project-content">
 
-        <h2>Handshake</h2>
+                        <h3>Abyss Climber</h3>
 
-        <strong>
-          AI Trainer – Computer Science & Data Visualization
-        </strong>
+                        <p class="date">
+                            2026 | Independent Project
+                        </p>
 
-        <p class="date">
-          December 2025 – Present | Remote
-        </p>
+                        <p class="project-role">
+                            Game Developer / Programmer / Game Designer
+                        </p>
 
-        <ul>
-          <li>Evaluate large language model responses.</li>
-          <li>Develop domain-specific technical prompts.</li>
-          <li>Analyze AI-generated technical solutions.</li>
-          <li>Provide structured feedback and evaluation.</li>
-          <li>Conduct independent technical research.</li>
-        </ul>
+                        <p>
+                            A 2D precision platformer inspired by Celeste,
+                            featuring challenging movement mechanics and
+                            an atmospheric underground environment.
+                        </p>
 
-      </article>
+                        <ul>
+                            <li>Custom player movement controller.</li>
+                            <li>Wall jumping, sliding, and grabbing.</li>
+                            <li>Stamina and dash mechanics.</li>
+                            <li>Coyote time and jump buffering.</li>
+                            <li>Checkpoint and save systems.</li>
+                            <li>Camera and room transitions.</li>
+                            <li>Level design and playtesting.</li>
+                        </ul>
 
-      <article class="experience-card">
+                        <div class="tags">
 
-        <h2>See The Future Contracting</h2>
+                            <span class="tag">Unity</span>
+                            <span class="tag">C#</span>
+                            <span class="tag">Git</span>
+                            <span class="tag">Aseprite</span>
+                            <span class="tag">2D Physics</span>
 
-        <strong>IT Support Specialist / Web Designer</strong>
+                        </div>
 
-        <p class="date">
-          2022 – 2024 | Mill Creek, WA
-        </p>
+                        <div class="buttons">
 
-        <ul>
-          <li>Provided hardware and software troubleshooting.</li>
-          <li>Installed and maintained computer systems.</li>
-          <li>Maintained network infrastructure and firewalls.</li>
-          <li>Configured VPNs for remote operations.</li>
-          <li>Designed and maintained the company website.</li>
-        </ul>
+                            <a href="https://breadsoftgame.itch.io/abyss-climber"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="button">
+                                Play Game
+                            </a>
 
-      </article>
+                        </div>
 
-      <h1>Leadership Experience</h1>
+                    </div>
 
-      <article class="experience-card">
+                </article>
 
-        <h2>Husky Game Dev Club</h2>
+                <!-- Student Record System -->
 
-        <strong>Club Officer / Game Design Team Lead</strong>
+                <article class="project-card wide-card">
 
-        <p>Super Sled Studio</p>
+                    <div class="project-content">
 
-        <p class="date">
-          Fall 2026 – Present
-        </p>
+                        <h3>Student Record System</h3>
 
-        <ul>
-          <li>Lead and coordinate a game design team.</li>
-          <li>Develop gameplay systems and design concepts.</li>
-          <li>Contribute to game design documentation.</li>
-          <li>Coordinate team collaboration and development.</li>
-          <li>Organize game jams and educational workshops.</li>
-        </ul>
+                        <p>
+                            An object-oriented Java desktop application
+                            for managing student and staff records using
+                            a cloud-hosted MySQL database.
+                        </p>
 
-      </article>
+                        <ul>
+                            <li>Object-oriented application architecture.</li>
+                            <li>Java Swing graphical user interface.</li>
+                            <li>Record creation, searching, and removal.</li>
+                            <li>MySQL database integration using AWS RDS.</li>
+                        </ul>
 
-    </div>
+                        <div class="tags">
 
-    <!-- ==================== SKILLS ==================== -->
+                            <span class="tag">Java</span>
+                            <span class="tag">MySQL</span>
+                            <span class="tag">AWS RDS</span>
+                            <span class="tag">OOP</span>
 
-    <div class="container" id="skills">
+                        </div>
 
-      <h1>Technical Skills</h1>
+                    </div>
 
-      <p>Programming Languages</p>
+                </article>
 
-      <div class="icons">
-        <span class="icon" data-name="C++">
-          <i class="devicon-cplusplus-plain colored"></i>
-        </span>
+            </div>
 
-        <span class="icon" data-name="C#">
-          <i class="devicon-csharp-plain colored"></i>
-        </span>
+            <div class="buttons">
 
-        <span class="icon" data-name="Java">
-          <i class="devicon-java-plain colored"></i>
-        </span>
+                <a href="webdevelopment.html"
+                   class="button button-outline">
+                    Web Development
+                </a>
 
-        <span class="icon" data-name="JavaScript">
-          <i class="devicon-javascript-plain colored"></i>
-        </span>
-      </div>
+                <a href="https://github.com/MiroslavPavlenko"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="button button-outline">
+                    GitHub Projects
+                </a>
 
-      <p>Game Development</p>
+                <a href="https://breadsoftgame.itch.io/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="button button-outline">
+                    All Games
+                </a>
 
-      <div class="icons">
-        <span class="icon" data-name="Unity">
-          <i class="devicon-unity-original"></i>
-        </span>
+            </div>
 
-        <span class="icon" data-name="Visual Studio">
-          <i class="devicon-visualstudio-plain colored"></i>
-        </span>
-      </div>
+        </section>
 
-      <div class="tags">
-        <span class="tag">Gameplay Programming</span>
-        <span class="tag">Game Design</span>
-        <span class="tag">Systems Design</span>
-        <span class="tag">2D Physics</span>
-        <span class="tag">Aseprite</span>
-        <span class="tag">Pixel Art</span>
-        <span class="tag">Playtesting</span>
-        <span class="tag">Rapid Prototyping</span>
-      </div>
+        <!-- ==================== EXPERIENCE ==================== -->
 
-      <p>Web Development</p>
+        <section id="experience">
 
-      <div class="icons">
-        <span class="icon" data-name="HTML5">
-          <i class="devicon-html5-plain colored"></i>
-        </span>
+            <h2 class="section-title">Professional Experience</h2>
 
-        <span class="icon" data-name="CSS3">
-          <i class="devicon-css3-plain colored"></i>
-        </span>
+            <!-- Games For Love -->
 
-        <span class="icon" data-name="JavaScript">
-          <i class="devicon-javascript-plain colored"></i>
-        </span>
-      </div>
+            <article class="experience-card">
 
-      <p>Databases & Cloud</p>
+                <div class="experience-header">
 
-      <div class="icons">
-        <span class="icon" data-name="MySQL">
-          <i class="devicon-mysql-plain colored"></i>
-        </span>
+                    <h3>Games For Love</h3>
 
-        <span class="icon" data-name="AWS">
-          <i class="devicon-amazonwebservices-plain-wordmark colored"></i>
-        </span>
+                    <span class="date">
+                        October 2026 – Present
+                    </span>
 
-        <span class="icon" data-name="Docker">
-          <i class="devicon-docker-plain colored"></i>
-        </span>
-      </div>
+                </div>
 
-      <p>Development Tools</p>
+                <p class="role">Game Development Intern</p>
 
-      <div class="icons">
-        <span class="icon" data-name="Git">
-          <i class="devicon-git-plain colored"></i>
-        </span>
+                <ul>
+                    <li>
+                        Participate in collaborative game development
+                        through the internship program.
+                    </li>
 
-        <span class="icon" data-name="GitHub">
-          <i class="devicon-github-original"></i>
-        </span>
+                    <li>
+                        Work within a multidisciplinary
+                        development environment.
+                    </li>
+                </ul>
 
-        <span class="icon" data-name="Visual Studio Code">
-          <i class="devicon-vscode-plain colored"></i>
-        </span>
+            </article>
 
-        <span class="icon" data-name="IntelliJ IDEA">
-          <i class="devicon-intellij-plain colored"></i>
-        </span>
+            <!-- Handshake -->
 
-        <span class="icon" data-name="PowerShell">
-          <i class="devicon-powershell-plain colored"></i>
-        </span>
-      </div>
+            <article class="experience-card">
 
-      <p>Networking & IT Infrastructure</p>
+                <div class="experience-header">
 
-      <div class="tags">
-        <span class="tag">TCP/IP</span>
-        <span class="tag">DNS</span>
-        <span class="tag">DHCP</span>
-        <span class="tag">VPN</span>
-        <span class="tag">Firewalls</span>
-        <span class="tag">Active Directory</span>
-        <span class="tag">IT Support</span>
-        <span class="tag">Troubleshooting</span>
-      </div>
+                    <h3>Handshake</h3>
 
-      <p>Software Engineering</p>
+                    <span class="date">
+                        December 2025 – Present
+                    </span>
 
-      <div class="tags">
-        <span class="tag">Data Structures</span>
-        <span class="tag">Algorithms</span>
-        <span class="tag">Object-Oriented Programming</span>
-        <span class="tag">Debugging</span>
-        <span class="tag">Software Testing</span>
-        <span class="tag">Technical Documentation</span>
-      </div>
+                </div>
 
-      <p>Artificial Intelligence & Data</p>
+                <p class="role">
+                    AI Trainer – Computer Science & Data Visualization
+                </p>
 
-      <div class="tags">
-        <span class="tag">LLM Evaluation</span>
-        <span class="tag">AI Training</span>
-        <span class="tag">Prompt Engineering</span>
-        <span class="tag">Data Visualization</span>
-        <span class="tag">Tableau</span>
-        <span class="tag">Excel</span>
-      </div>
+                <ul>
 
-      <p>Operating Systems</p>
+                    <li>
+                        Evaluate large language models in computer
+                        science and data visualization.
+                    </li>
 
-      <div class="icons">
-        <span class="icon" data-name="Windows">
-          <i class="devicon-windows8-original"></i>
-        </span>
+                    <li>
+                        Develop domain-specific technical prompts.
+                    </li>
 
-        <span class="icon" data-name="macOS">
-          <i class="devicon-apple-original"></i>
-        </span>
-      </div>
+                    <li>
+                        Analyze AI-generated outputs for accuracy,
+                        clarity, and reasoning.
+                    </li>
 
-    </div>
+                    <li>
+                        Provide structured technical feedback.
+                    </li>
 
-    <!-- ==================== EDUCATION ==================== -->
+                    <li>
+                        Conduct independent technical research.
+                    </li>
 
-    <div class="container" id="education">
+                </ul>
 
-      <h1>Education</h1>
+            </article>
 
-      <article class="experience-card">
+            <!-- See The Future Contracting -->
 
-        <h2>University of Washington Bothell</h2>
+            <article class="experience-card">
 
-        <strong>
-          Computer Science & Software Engineering
-        </strong>
+                <div class="experience-header">
 
-        <p class="date">
-          Expected Graduation: Spring 2027
-        </p>
+                    <h3>See The Future Contracting</h3>
 
-        <p>Dean's List — 4 Quarters</p>
+                    <span class="date">2022 – 2024</span>
 
-        <p>Relevant Coursework:</p>
+                </div>
 
-        <ul>
-          <li>CSS 142 – Computer Programming I</li>
-          <li>CSS 143 – Computer Programming II</li>
-          <li>CSS 342 – Data Structures and Algorithms I</li>
-          <li>CSS 343 – Data Structures and Algorithms II</li>
-          <li>CSS 290 – Topics in Computing</li>
-          <li>Calculus I & II</li>
-        </ul>
+                <p class="role">
+                    IT Support Specialist / Web Designer
+                </p>
 
-      </article>
+                <ul>
 
-      <h2>Languages</h2>
+                    <li>
+                        Provided hardware, software, and network
+                        troubleshooting.
+                    </li>
 
-      <p>English — Fluent</p>
-      <p>Russian — Fluent</p>
+                    <li>
+                        Installed and maintained computer systems.
+                    </li>
 
-    </div>
+                    <li>
+                        Maintained network infrastructure and firewalls.
+                    </li>
 
-    <!-- ==================== CONTACT ==================== -->
+                    <li>
+                        Configured VPNs for remote operations.
+                    </li>
 
-    <div class="container" id="contact">
+                    <li>
+                        Designed and maintained the company website.
+                    </li>
 
-      <h1>Contact Me</h1>
+                </ul>
 
-      <p>
-        Interested in working together?
-        Feel free to contact me.
-      </p>
+            </article>
 
-      <a href="mailto:miroslavpavlenko@yahoo.com"
-         class="button">
-        Send Email
-      </a>
+            <!-- Leadership -->
 
-      <a href="https://www.linkedin.com/in/miroslavpavlenko/"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="button">
-        LinkedIn
-      </a>
+            <h2 class="section-title" style="margin-top: 36px;">
+                Leadership Experience
+            </h2>
 
-    </div>
+            <article class="experience-card">
 
-  </main>
+                <div class="experience-header">
 
-  <footer>
-    &copy; <span id="year"></span> Miroslav Pavlenko.
-    All rights reserved.
-  </footer>
+                    <h3>Husky Game Dev Club</h3>
 
-  <script>
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
+                    <span class="date">
+                        Fall 2026 – Present
+                    </span>
+
+                </div>
+
+                <p class="role">
+                    Club Officer / Game Design Team Lead
+                </p>
+
+                <p>
+                    Super Sled Studio — University of Washington Bothell
+                </p>
+
+                <ul>
+
+                    <li>
+                        Lead and coordinate a game design team.
+                    </li>
+
+                    <li>
+                        Develop gameplay systems and design concepts.
+                    </li>
+
+                    <li>
+                        Contribute to game design documentation.
+                    </li>
+
+                    <li>
+                        Coordinate team collaboration and development.
+                    </li>
+
+                    <li>
+                        Organize game jams and educational workshops.
+                    </li>
+
+                </ul>
+
+            </article>
+
+        </section>
+
+        <!-- ==================== SKILLS ==================== -->
+
+        <section id="skills">
+
+            <h2 class="section-title">Technical Skills</h2>
+
+            <div class="skills-grid">
+
+                <!-- Programming -->
+
+                <div class="skill-group">
+
+                    <h3>Programming Languages</h3>
+
+                    <div class="icons">
+
+                        <div class="icon">
+                            <i class="devicon-cplusplus-plain colored"></i>
+                            <span>C++</span>
+                        </div>
+
+                        <div class="icon">
+                            <i class="devicon-csharp-plain colored"></i>
+                            <span>C#</span>
+                        </div>
+
+                        <div class="icon">
+                            <i class="devicon-java-plain colored"></i>
+                            <span>Java</span>
+                        </div>
+
+                        <div class="icon">
+                            <i class="devicon-javascript-plain colored"></i>
+                            <span>JavaScript</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Game Development -->
+
+                <div class="skill-group">
+
+                    <h3>Game Development</h3>
+
+                    <div class="icons">
+
+                        <div class="icon">
+
+                            <img
+                                src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/unity.svg"
+                                style="filter: invert(1);"
+                                alt="Unity">
+
+                            <span>Unity</span>
+
+                        </div>
+
+                        <div class="icon">
+
+                            <img
+                                src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/aseprite.svg"
+                                style="filter: invert(1);"
+                                alt="Aseprite">
+
+                            <span>Aseprite</span>
+
+                        </div>
+
+                        <div class="icon">
+
+                            <i class="devicon-visualstudio-plain colored"></i>
+                            <span>Visual Studio</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="tags">
+
+                        <span class="tag">Gameplay Programming</span>
+                        <span class="tag">Game Design</span>
+                        <span class="tag">Systems Design</span>
+                        <span class="tag">2D Physics</span>
+                        <span class="tag">Pixel Art</span>
+                        <span class="tag">Playtesting</span>
+
+                    </div>
+
+                </div>
+
+                <!-- Web Development -->
+
+                <div class="skill-group">
+
+                    <h3>Web Development</h3>
+
+                    <div class="icons">
+
+                        <div class="icon">
+                            <i class="devicon-html5-plain colored"></i>
+                            <span>HTML5</span>
+                        </div>
+
+                        <div class="icon">
+                            <i class="devicon-css3-plain colored"></i>
+                            <span>CSS3</span>
+                        </div>
+
+                        <div class="icon">
+                            <i class="devicon-javascript-plain colored"></i>
+                            <span>JavaScript</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Databases -->
+
+                <div class="skill-group">
+
+                    <h3>Databases & Cloud</h3>
+
+                    <div class="icons">
+
+                        <div class="icon">
+                            <i class="devicon-mysql-plain colored"></i>
+                            <span>MySQL</span>
+                        </div>
+
+                        <div class="icon">
+                            <i class="devicon-amazonwebservices-plain-wordmark colored"></i>
+                            <span>AWS</span>
+                        </div>
+
+                        <div class="icon">
+                            <i class="devicon-docker-plain colored"></i>
+                            <span>Docker</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Tools -->
+
+                <div class="skill-group">
+
+                    <h3>Development Tools</h3>
+
+                    <div class="icons">
+
+                        <div class="icon">
+                            <i class="devicon-git-plain colored"></i>
+                            <span>Git</span>
+                        </div>
+
+                        <div class="icon">
+                            <i class="devicon-github-original"></i>
+                            <span>GitHub</span>
+                        </div>
+
+                        <div class="icon">
+                            <i class="devicon-vscode-plain colored"></i>
+                            <span>VS Code</span>
+                        </div>
+
+                        <div class="icon">
+                            <i class="devicon-intellij-plain colored"></i>
+                            <span>IntelliJ</span>
+                        </div>
+
+                        <div class="icon">
+                            <i class="devicon-powershell-plain"></i>
+                            <span>PowerShell</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Networking -->
+
+                <div class="skill-group">
+
+                    <h3>Networking & IT Infrastructure</h3>
+
+                    <div class="tags">
+
+                        <span class="tag">TCP/IP</span>
+                        <span class="tag">DNS</span>
+                        <span class="tag">DHCP</span>
+                        <span class="tag">VPN</span>
+                        <span class="tag">Firewalls</span>
+                        <span class="tag">Active Directory</span>
+                        <span class="tag">IT Support</span>
+                        <span class="tag">Troubleshooting</span>
+
+                    </div>
+
+                </div>
+
+                <!-- Software Engineering -->
+
+                <div class="skill-group">
+
+                    <h3>Software Engineering</h3>
+
+                    <div class="tags">
+
+                        <span class="tag">Data Structures</span>
+                        <span class="tag">Algorithms</span>
+                        <span class="tag">Object-Oriented Programming</span>
+                        <span class="tag">Debugging</span>
+                        <span class="tag">Software Testing</span>
+                        <span class="tag">Technical Documentation</span>
+
+                    </div>
+
+                </div>
+
+                <!-- AI -->
+
+                <div class="skill-group">
+
+                    <h3>Artificial Intelligence & Data</h3>
+
+                    <div class="tags">
+
+                        <span class="tag">LLM Evaluation</span>
+                        <span class="tag">AI Training</span>
+                        <span class="tag">Prompt Engineering</span>
+                        <span class="tag">Data Visualization</span>
+                        <span class="tag">Tableau</span>
+                        <span class="tag">Excel</span>
+
+                    </div>
+
+                </div>
+
+                <!-- Operating Systems -->
+
+                <div class="skill-group">
+
+                    <h3>Operating Systems</h3>
+
+                    <div class="icons">
+
+                        <div class="icon">
+                            <i class="devicon-windows8-original"></i>
+                            <span>Windows</span>
+                        </div>
+
+                        <div class="icon">
+                            <i class="devicon-apple-original"></i>
+                            <span>macOS</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Leadership -->
+
+                <div class="skill-group">
+
+                    <h3>Leadership & Collaboration</h3>
+
+                    <div class="tags">
+
+                        <span class="tag">Team Leadership</span>
+                        <span class="tag">Project Management</span>
+                        <span class="tag">Team Collaboration</span>
+                        <span class="tag">Event Planning</span>
+                        <span class="tag">Problem Solving</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==================== EDUCATION ==================== -->
+
+        <section id="education">
+
+            <h2 class="section-title">Education</h2>
+
+            <div class="education-grid">
+
+                <article class="education-card">
+
+                    <h3>University of Washington Bothell</h3>
+
+                    <p class="role">
+                        Computer Science & Software Engineering
+                    </p>
+
+                    <p class="date">
+                        Expected Graduation: Spring 2027
+                    </p>
+
+                    <p class="achievement">
+                        Dean's List — 4 Quarters
+                    </p>
+
+                    <h3>Relevant Coursework</h3>
+
+                    <ul>
+
+                        <li>CSS 142 – Computer Programming I</li>
+                        <li>CSS 143 – Computer Programming II</li>
+                        <li>CSS 342 – Data Structures and Algorithms I</li>
+                        <li>CSS 343 – Data Structures and Algorithms II</li>
+                        <li>CSS 290 – Topics in Computing</li>
+                        <li>Calculus I & II</li>
+
+                    </ul>
+
+                </article>
+
+                <article class="education-card">
+
+                    <h3>Languages</h3>
+
+                    <p>English — Fluent</p>
+                    <p>Russian — Fluent</p>
+
+                    <h3 style="margin-top: 24px;">Interests</h3>
+
+                    <div class="tags">
+
+                        <span class="tag">Game Development</span>
+                        <span class="tag">Machine Learning</span>
+                        <span class="tag">Software Engineering</span>
+                        <span class="tag">Computer Graphics</span>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- ==================== CONTACT ==================== -->
+
+        <section id="contact">
+
+            <h2>Let's Work Together</h2>
+
+            <p>
+                Interested in my experience or projects?
+                Feel free to contact me.
+            </p>
+
+            <div class="buttons">
+
+                <a href="mailto:miroslavpavlenko@yahoo.com"
+                   class="button">
+                    Send Email
+                </a>
+
+                <a href="https://www.linkedin.com/in/miroslavpavlenko/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="button button-outline">
+                    LinkedIn
+                </a>
+
+                <a href="Pavlenko-Miroslav-Resume.pdf"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="button button-outline">
+                    View Résumé
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+
+    <footer>
+
+        &copy; <span id="year"></span> Miroslav Pavlenko.
+        All rights reserved.
+
+    </footer>
+
+    <script>
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
 
 </body>
 </html>
